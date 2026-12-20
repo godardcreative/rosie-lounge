@@ -147,12 +147,32 @@ class Rosie_Lounge_Public {
 	}
 
 	/**
-	 * Class pages stay out of search engines.
+	 * Class pages stay out of search engines: core robots tag.
+	 *
+	 * @param array $robots Robots directives.
+	 * @return array
 	 */
-	public function noindex_locked() {
+	public function noindex_core( $robots ) {
 		if ( is_singular( Rosie_Lounge_Class_Model::POST_TYPE ) ) {
-			echo '<meta name="robots" content="noindex, nofollow" />' . "\n";
+			$robots['noindex']  = true;
+			$robots['nofollow'] = true;
+			unset( $robots['index'], $robots['follow'] );
 		}
+		return $robots;
+	}
+
+	/**
+	 * Class pages stay out of search engines: Rank Math prints its own tag, so tell it too.
+	 *
+	 * @param array $robots Rank Math robots directives.
+	 * @return array
+	 */
+	public function noindex_rank_math( $robots ) {
+		if ( is_singular( Rosie_Lounge_Class_Model::POST_TYPE ) ) {
+			$robots['index']  = 'noindex';
+			$robots['follow'] = 'nofollow';
+		}
+		return $robots;
 	}
 
 	/**

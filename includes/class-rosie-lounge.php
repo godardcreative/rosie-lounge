@@ -94,7 +94,8 @@ class Rosie_Lounge {
 		$this->loader->add_action( 'wp_enqueue_scripts', $public, 'register_assets' );
 		$this->loader->add_filter( 'the_content', $public, 'single_content', 20 );
 		$this->loader->add_filter( 'get_the_excerpt', $public, 'guard_excerpt', 20, 2 );
-		$this->loader->add_action( 'wp_head', $public, 'noindex_locked' );
+		$this->loader->add_filter( 'wp_robots', $public, 'noindex_core', 99 );
+		$this->loader->add_filter( 'rank_math/frontend/robots', $public, 'noindex_rank_math', 99 );
 	}
 
 	/**
