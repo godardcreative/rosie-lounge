@@ -55,6 +55,32 @@ class Rosie_Lounge_Cloudflare {
 	}
 
 	/**
+	 * Ask Cloudflare whether the saved credentials work. Cached briefly so the settings page stays quick.
+	 *
+	 * @param bool $fresh Skip the cache.
+	 * @return true|WP_Error
+	 */
+	public static function check_connection( $fresh = false ) {
+		if ( ! self::is_configured() ) {
+			return new WP_Error( 'rosie_lounge_not_configured', __( 'Not connected yet.', 'rosie-lounge' ) );
+		}
+		$key = 'rosie_lounge_conn_' . md5( self::account_id() . '|' . self::token() );
+		if ( ! $fresh ) {
+			$cached = get_transient( $key );
+			if ( 'ok' === $cached ) {
+				return true;
+			}
+		}
+		$result = self::request( 'GET', 'stream?limit=1' );
+		if ( is_wp_error( $result ) ) {
+			delete_transient( $key );
+			return $result;
+		}
+		set_transient( $key, 'ok', 5 * MINUTE_IN_SECONDS );
+		return true;
+	}
+
+	/**
 	 * Whether the credentials live in wp-config.php.
 	 *
 	 * @return bool

@@ -29,13 +29,19 @@ $rosie_lounge_library   = absint( get_option( 'rosie_lounge_library_page', 0 ) )
 		<?php wp_nonce_field( 'rosie_lounge_save_settings', 'rosie_lounge_nonce' ); ?>
 
 		<h2><?php esc_html_e( 'Cloudflare Stream', 'rosie-lounge' ); ?></h2>
-		<p>
-			<?php
-			echo Rosie_Lounge_Cloudflare::is_configured()
-				? esc_html__( 'Connected.', 'rosie-lounge' )
-				: esc_html__( 'Not connected yet.', 'rosie-lounge' );
-			?>
-		</p>
+		<?php $rosie_lounge_check = Rosie_Lounge_Cloudflare::check_connection(); ?>
+		<?php if ( true === $rosie_lounge_check ) : ?>
+			<div class="notice notice-success inline"><p><strong><?php esc_html_e( 'Connected to Cloudflare Stream.', 'rosie-lounge' ); ?></strong></p></div>
+		<?php elseif ( is_wp_error( $rosie_lounge_check ) && 'rosie_lounge_not_configured' === $rosie_lounge_check->get_error_code() ) : ?>
+			<div class="notice notice-warning inline"><p><?php esc_html_e( 'Not connected yet. Add the account ID and API token below.', 'rosie-lounge' ); ?></p></div>
+		<?php else : ?>
+			<div class="notice notice-error inline"><p>
+				<?php
+				/* translators: %s: Cloudflare's error message. */
+				printf( esc_html__( 'Cloudflare refused the connection: %s', 'rosie-lounge' ), esc_html( is_wp_error( $rosie_lounge_check ) ? $rosie_lounge_check->get_error_message() : '' ) );
+				?>
+			</p></div>
+		<?php endif; ?>
 
 		<?php if ( $rosie_lounge_constants ) : ?>
 			<p><?php esc_html_e( 'The account ID and API token are set in wp-config.php, so they cannot be changed here.', 'rosie-lounge' ); ?></p>
@@ -84,6 +90,7 @@ $rosie_lounge_library   = absint( get_option( 'rosie_lounge_library_page', 0 ) )
 							'selected'          => $rosie_lounge_library, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							'show_option_none'  => esc_html__( 'Choose a page', 'rosie-lounge' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							'option_none_value' => '0',
+							'post_status'       => array( 'publish', 'draft', 'private', 'pending' ),
 						)
 					);
 					?>

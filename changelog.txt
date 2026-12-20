@@ -1,3 +1,8 @@
+= 0.1.1 - 2026-12-20 =
+* Settings page checks the Cloudflare connection live and shows a clear Connected banner.
+* Library page dropdown now lists draft and private pages, so saving no longer clears a draft choice.
+* Class pages set noindex through WordPress core and Rank Math.
+
 = 0.1.0 - 2026-12-19 =
 * First build: Classes post type with level, apparatus, focus and system filters.
 * Upload straight from the class editor to Cloudflare Stream, resumable, never through WP Engine.
