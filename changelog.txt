@@ -1,0 +1,7 @@
+= 0.1.0 - 2026-12-19 =
+* First build: Classes post type with level, apparatus, focus and system filters.
+* Upload straight from the class editor to Cloudflare Stream, resumable, never through WP Engine.
+* Signed, short-lived playback tokens; videos locked to the site's domain.
+* Playback gated by FluentCommunity space membership; fails closed.
+* New classes announced once per space in the FluentCommunity feed when the video is ready.
+* Library shortcode [rosie_lounge_library] with filters by system, level, apparatus, focus and length.

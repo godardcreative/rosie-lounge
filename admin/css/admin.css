@@ -1,0 +1,51 @@
+.rosie-lounge-video {
+	display: grid;
+	gap: 16px;
+}
+
+.rosie-lounge-video__preview {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+}
+
+.rosie-lounge-video__thumb {
+	width: 240px;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 4px;
+	background: #f0f0f1;
+}
+
+.rosie-lounge-video__thumb--empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #646970;
+}
+
+.rosie-lounge-video__upload {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.rosie-lounge-video__upload .description {
+	flex-basis: 100%;
+}
+
+.rosie-lounge-video__progress {
+	width: 240px;
+	height: 12px;
+}
+
+.rosie-lounge-spaces {
+	margin: 8px 0;
+}
+
+.rosie-lounge-spaces__posted {
+	color: #00a32a;
+	font-size: 12px;
+	margin-left: 4px;
+}

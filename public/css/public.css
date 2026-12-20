@@ -1,0 +1,95 @@
+/* Inherits the theme's fonts and colors; only layout lives here. */
+
+.rosie-lounge-player {
+	position: relative;
+	padding-top: 56.25%;
+	margin-bottom: 1em;
+	background: #000;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.rosie-lounge-player iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.rosie-lounge-meta {
+	opacity: 0.75;
+	font-size: 0.9em;
+}
+
+.rosie-lounge-locked,
+.rosie-lounge-note {
+	padding: 1.25em;
+	border: 1px solid currentColor;
+	border-color: rgba(0, 0, 0, 0.12);
+	border-radius: 4px;
+}
+
+.rosie-lounge-button {
+	display: inline-block;
+	padding: 0.6em 1.2em;
+	border: 1px solid currentColor;
+	border-radius: 3px;
+	text-decoration: none;
+}
+
+.rosie-lounge-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+	align-items: flex-end;
+	margin-bottom: 1.5em;
+}
+
+.rosie-lounge-filters label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.85em;
+}
+
+.rosie-lounge-filters select {
+	min-width: 150px;
+	padding: 6px 8px;
+}
+
+.rosie-lounge-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rosie-lounge-card a {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	color: inherit;
+	text-decoration: none;
+}
+
+.rosie-lounge-card img,
+.rosie-lounge-card__placeholder {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.06);
+}
+
+.rosie-lounge-card__title {
+	font-weight: 600;
+}
+
+.rosie-lounge-card__meta {
+	font-size: 0.85em;
+	opacity: 0.75;
+}
