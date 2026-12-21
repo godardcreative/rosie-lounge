@@ -1,3 +1,9 @@
+= 0.2.0 - 2026-12-21 =
+* New look for the library and class pages, built from the Movement Library design: coral header band, filter dropdowns, length pills, card grid with lengths on the thumbnails.
+* Class pages use the plugin's own template inside the theme header and footer: back link, player, title, tag pills, Rosie's note.
+* On phones the four filters fold into one Filters button and the length pills scroll sideways.
+* Shortcode options: hero="no", eyebrow, title, intro.
+
 = 0.1.1 - 2026-12-20 =
 * Settings page checks the Cloudflare connection live and shows a clear Connected banner.
 * Library page dropdown now lists draft and private pages, so saving no longer clears a draft choice.
