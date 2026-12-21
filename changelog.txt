@@ -1,3 +1,8 @@
+= 0.3.0 - 2026-12-21 =
+* Phone upload page at /add-class/: class name, video, tap-to-pick tags and spaces, go live or save a draft. Keeps the screen awake while uploading and resumes if the same video is chosen again. Works as a home screen icon.
+* Classes finish on their own: a background check follows each upload, publishes the class when its video is ready (if set to go live) and posts it in the Lounge.
+* Settings page shows the phone upload address.
+
 = 0.2.4 - 2026-12-21 =
 * Card grid and tag pills reset Divi list padding, which uses an ID selector.
 

@@ -19,6 +19,8 @@ class Rosie_Lounge_Deactivator {
 	 */
 	public static function deactivate() {
 		flush_rewrite_rules();
+		wp_unschedule_hook( 'rosie_lounge_check_video' );
+		delete_option( 'rosie_lounge_rewrite_version' );
 		global $wpdb;
 		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(

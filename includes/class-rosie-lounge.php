@@ -44,9 +44,11 @@ class Rosie_Lounge {
 			'includes/class-rosie-lounge-cloudflare.php',
 			'includes/class-rosie-lounge-access.php',
 			'includes/class-rosie-lounge-feed.php',
+			'includes/class-rosie-lounge-watcher.php',
 			'admin/class-rosie-lounge-settings.php',
 			'admin/class-rosie-lounge-admin.php',
 			'public/class-rosie-lounge-public.php',
+			'public/class-rosie-lounge-studio.php',
 		);
 		foreach ( $files as $file ) {
 			require_once ROSIE_LOUNGE_PATH . $file;
@@ -64,6 +66,16 @@ class Rosie_Lounge {
 		$feed = new Rosie_Lounge_Feed();
 		$this->loader->add_action( 'transition_post_status', $feed, 'on_transition', 20, 3 );
 		$GLOBALS['rosie_lounge_feed'] = $feed;
+
+		$watcher = new Rosie_Lounge_Watcher( $feed );
+		$this->loader->add_action( Rosie_Lounge_Watcher::HOOK, $watcher, 'run_check', 10, 2 );
+
+		$studio = new Rosie_Lounge_Studio( $feed );
+		$this->loader->add_action( 'init', $studio, 'add_rewrite', 20 );
+		$this->loader->add_filter( 'query_vars', $studio, 'query_vars' );
+		$this->loader->add_action( 'template_redirect', $studio, 'maybe_render', 1 );
+		$this->loader->add_action( 'wp_ajax_rosie_lounge_quick_create', $studio, 'ajax_quick_create' );
+		$this->loader->add_action( 'wp_ajax_rosie_lounge_quick_status', $studio, 'ajax_quick_status' );
 	}
 
 	/**

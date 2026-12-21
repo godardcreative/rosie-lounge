@@ -99,6 +99,13 @@ $rosie_lounge_library   = absint( get_option( 'rosie_lounge_library_page', 0 ) )
 			</tr>
 		</table>
 
+		<h2><?php esc_html_e( 'Phone upload page', 'rosie-lounge' ); ?></h2>
+		<p>
+			<?php esc_html_e( 'Rosie can add a class from her phone at:', 'rosie-lounge' ); ?>
+			<a href="<?php echo esc_url( Rosie_Lounge_Studio::url() ); ?>"><?php echo esc_html( Rosie_Lounge_Studio::url() ); ?></a>
+		</p>
+		<p class="description"><?php esc_html_e( 'On an iPhone, open it in Safari, tap Share, then Add to Home Screen. Only people who can publish can use it.', 'rosie-lounge' ); ?></p>
+
 		<?php submit_button( __( 'Save settings', 'rosie-lounge' ) ); ?>
 	</form>
 </div>

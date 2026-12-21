@@ -1,0 +1,317 @@
+/* Phone upload page. Rosie's colors and fonts; built for one thumb. */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body.rls {
+	margin: 0;
+	min-height: 100vh;
+	background: #f9f5f2;
+	color: #181d22;
+	font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+	font-size: 17px;
+	line-height: 1.45;
+}
+
+.rls-head {
+	padding: calc(28px + env(safe-area-inset-top)) 20px 28px;
+	background: #e34441;
+	color: #ffffff;
+}
+
+.rls-head__eyebrow {
+	margin: 0 0 8px;
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.rls-head__title {
+	margin: 0;
+	font-family: "DM Serif Text", Georgia, serif;
+	font-weight: 400;
+	font-size: 38px;
+	line-height: 1.05;
+}
+
+.rls-main {
+	max-width: 560px;
+	margin: 0 auto;
+	padding: 24px 20px calc(48px + env(safe-area-inset-bottom));
+}
+
+.rls-form {
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+}
+
+.rls-step {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.rls-label {
+	padding: 0;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #5c5550;
+}
+
+.rls-optional {
+	font-weight: 400;
+	letter-spacing: 0.04em;
+	text-transform: none;
+}
+
+.rls-input {
+	width: 100%;
+	height: 56px;
+	padding: 0 16px;
+	border: 1px solid #cfc5bb;
+	border-radius: 4px;
+	background: #ffffff;
+	font: 400 18px "Jost", sans-serif;
+	color: #181d22;
+}
+
+.rls-input:focus,
+.rls-picker:focus-within,
+.rls-chip input:focus-visible + span,
+.rls-option:focus-within {
+	outline: 2px solid #181d22;
+	outline-offset: 2px;
+}
+
+.rls-file {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.rls-picker {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 72px;
+	padding: 16px;
+	border: 2px dashed #cfc5bb;
+	border-radius: 6px;
+	background: #ffffff;
+	font-size: 18px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.rls-picker.has-file {
+	border-style: solid;
+	border-color: #181d22;
+}
+
+.rls-picker__text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rls-chips__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.rls-chip {
+	position: relative;
+}
+
+.rls-chip input {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	margin: 0;
+	cursor: pointer;
+}
+
+.rls-chip span {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 18px;
+	border: 1px solid #cfc5bb;
+	border-radius: 22px;
+	background: #ffffff;
+	font-size: 16px;
+	font-weight: 500;
+}
+
+.rls-chip input:checked + span {
+	border-color: #181d22;
+	background: #181d22;
+	color: #ffffff;
+}
+
+.rls-hint {
+	margin: 0;
+	font-size: 14px;
+	color: #5c5550;
+}
+
+.rls-option {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	padding: 16px;
+	border: 1px solid #cfc5bb;
+	border-radius: 6px;
+	background: #ffffff;
+	cursor: pointer;
+}
+
+.rls-option + .rls-option {
+	margin-top: 10px;
+}
+
+.rls-option input {
+	width: 22px;
+	height: 22px;
+	margin: 2px 0 0;
+	accent-color: #181d22;
+	flex: none;
+}
+
+.rls-option__body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.rls-option__body strong {
+	font-weight: 500;
+}
+
+.rls-option__body span {
+	font-size: 15px;
+	color: #5c5550;
+}
+
+.rls-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 58px;
+	padding: 0 24px;
+	border: 0;
+	border-radius: 4px;
+	background: #181d22;
+	color: #ffffff;
+	font: 500 18px "Jost", sans-serif;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.rls-button:disabled {
+	opacity: 0.5;
+}
+
+.rls-button--light {
+	border: 1px solid #181d22;
+	background: transparent;
+	color: #181d22;
+}
+
+.rls-alert,
+.rls-error {
+	margin: 0 0 20px;
+	padding: 14px 16px;
+	border-radius: 4px;
+	background: #fbe3e2;
+	color: #8c1d1b;
+	font-size: 16px;
+}
+
+.rls-error {
+	margin: 0;
+}
+
+.rls-progress,
+.rls-done {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding-top: 12px;
+}
+
+.rls-progress[hidden],
+.rls-done[hidden],
+.rls-form[hidden] {
+	display: none;
+}
+
+.rls-progress__title,
+.rls-done__title {
+	margin: 0;
+	font-family: "DM Serif Text", Georgia, serif;
+	font-size: 28px;
+	line-height: 1.15;
+}
+
+.rls-bar {
+	height: 14px;
+	overflow: hidden;
+	border-radius: 7px;
+	background: #e9e1d8;
+}
+
+.rls-bar__fill {
+	display: block;
+	width: 0;
+	height: 100%;
+	background: #e34441;
+	transition: width 0.3s ease;
+}
+
+.rls-progress__pct {
+	margin: 0;
+	font-size: 32px;
+	font-weight: 500;
+}
+
+.rls-progress__note,
+.rls-done__note {
+	margin: 0;
+	color: #5c5550;
+}
+
+.rls-done svg {
+	color: #2f7a4b;
+}
+
+.rls-link {
+	color: #181d22;
+	font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rls-bar__fill {
+		transition: none;
+	}
+}

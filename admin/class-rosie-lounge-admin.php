@@ -111,23 +111,10 @@ class Rosie_Lounge_Admin {
 	 * @return array|WP_Error Video details.
 	 */
 	private function sync_video( $post_id, $lock = false ) {
-		$uid = Rosie_Lounge_Class_Model::get_uid( $post_id );
-		if ( ! $uid ) {
-			return new WP_Error( 'rosie_lounge_no_video', __( 'This class has no video yet.', 'rosie-lounge' ) );
-		}
-		if ( $lock ) {
-			$locked = Rosie_Lounge_Cloudflare::lock_video( $uid, get_the_title( $post_id ) );
-			if ( is_wp_error( $locked ) ) {
-				Rosie_Lounge_Log::write( 'cloudflare', sprintf( 'Class %d: could not lock video: %s', $post_id, $locked->get_error_message() ) );
-			}
-		}
-		$video = Rosie_Lounge_Cloudflare::get_video( $uid );
-		if ( is_wp_error( $video ) ) {
-			return $video;
-		}
-		Rosie_Lounge_Class_Model::save_video( $post_id, $video );
-		if ( 'ready' === $video['status'] ) {
-			$this->feed->maybe_announce( $post_id );
+		$watcher = new Rosie_Lounge_Watcher( $this->feed );
+		$video   = $watcher->settle( $post_id, $lock );
+		if ( ! is_wp_error( $video ) && ! in_array( $video['status'], array( 'ready', 'error' ), true ) ) {
+			Rosie_Lounge_Watcher::schedule( $post_id );
 		}
 		return $video;
 	}
@@ -192,6 +179,8 @@ class Rosie_Lounge_Admin {
 			)
 		);
 		Rosie_Lounge_Log::write( 'cloudflare', sprintf( 'Class %d: upload started by user %d (%d bytes).', $post_id, get_current_user_id(), $size ) );
+		// Check back on our own, so the class finishes even if this page is closed.
+		Rosie_Lounge_Watcher::schedule( $post_id );
 
 		wp_send_json_success(
 			array(
