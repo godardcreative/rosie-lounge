@@ -1,3 +1,6 @@
+= 0.2.3 - 2026-12-21 =
+* Library page: hides Divi's repeated page title, cream background, cards no longer indented by Divi list padding.
+
 = 0.2.2 - 2026-12-21 =
 * Thumbnails use signed links, like playback, so they show instead of a broken image.
 

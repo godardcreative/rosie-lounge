@@ -3,7 +3,7 @@
  * Plugin Name:       Rosie's Movement Lounge
  * Plugin URI:        https://limantourdesign.com/
  * Description:       A members-only movement video library for Rosie's Movement Lounge, gated by FluentCommunity spaces and streamed from Cloudflare Stream.
- * Version:           0.2.2
+ * Version:           0.2.3
  * Author:            Godardcreative
  * Author URI:        https://godardcreative.com
  * License:           GPL-2.0+
@@ -20,7 +20,7 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'ROSIE_LOUNGE_VERSION', '0.2.2' );
+define( 'ROSIE_LOUNGE_VERSION', '0.2.3' );
 define( 'ROSIE_LOUNGE_FILE', __FILE__ );
 define( 'ROSIE_LOUNGE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ROSIE_LOUNGE_URL', plugin_dir_url( __FILE__ ) );

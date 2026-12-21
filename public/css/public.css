@@ -178,6 +178,21 @@
 	color: var(--rl-ink);
 }
 
+/* Divi pads lists inside page content; the element selector outranks it. */
+.rl ul.rl-grid {
+	margin: 0;
+	padding: 0;
+}
+
+/* On the library page: Divi's own page title repeats the band's heading, and the page should be cream. */
+body:has(.rl-hero) .entry-title.main_title {
+	display: none;
+}
+
+body:has(.rl-library) #main-content {
+	background: #f9f5f2;
+}
+
 .rl-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
