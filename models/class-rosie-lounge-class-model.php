@@ -155,13 +155,18 @@ class Rosie_Lounge_Class_Model {
 	}
 
 	/**
-	 * Thumbnail URL from Cloudflare.
+	 * Signed thumbnail URL from Cloudflare, once the video is ready.
 	 *
 	 * @param int $post_id Class ID.
+	 * @param int $height  Pixel height to request.
 	 * @return string
 	 */
-	public static function get_thumbnail( $post_id ) {
-		return (string) get_post_meta( absint( $post_id ), self::META_THUMB, true );
+	public static function get_thumbnail( $post_id, $height = 480 ) {
+		$uid = self::get_uid( $post_id );
+		if ( ! $uid || 'ready' !== self::get_status( $post_id ) ) {
+			return '';
+		}
+		return Rosie_Lounge_Cloudflare::thumbnail_url( $uid, $height );
 	}
 
 	/**

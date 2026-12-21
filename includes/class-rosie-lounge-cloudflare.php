@@ -303,6 +303,24 @@ class Rosie_Lounge_Cloudflare {
 	}
 
 	/**
+	 * Signed thumbnail URL. Videos require signed URLs, and that covers their thumbnails too,
+	 * so the stored plain thumbnail address shows as a broken image.
+	 *
+	 * @param string $uid    Video UID.
+	 * @param int    $height Pixel height to request.
+	 * @return string Empty when no token could be made.
+	 */
+	public static function thumbnail_url( $uid, $height = 480 ) {
+		$token = self::playback_token( $uid );
+		if ( is_wp_error( $token ) ) {
+			return '';
+		}
+		$code = preg_replace( '/^customer-/', '', sanitize_key( (string) get_option( 'rosie_lounge_cf_customer_code', '' ) ) );
+		$base = $code ? 'https://customer-' . $code . '.cloudflarestream.com/' : 'https://videodelivery.net/';
+		return esc_url_raw( $base . rawurlencode( $token ) . '/thumbnails/thumbnail.jpg?height=' . absint( $height ) );
+	}
+
+	/**
 	 * Player iframe URL for a token.
 	 *
 	 * @param string $token Signed token.

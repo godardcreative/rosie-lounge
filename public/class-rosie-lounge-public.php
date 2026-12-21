@@ -333,7 +333,7 @@ class Rosie_Lounge_Public {
 		$src = add_query_arg(
 			array(
 				'preload' => 'metadata',
-				'poster'  => rawurlencode( Rosie_Lounge_Class_Model::get_thumbnail( $post_id ) ),
+				'poster'  => rawurlencode( Rosie_Lounge_Class_Model::get_thumbnail( $post_id, 1080 ) ),
 			),
 			Rosie_Lounge_Cloudflare::iframe_url( $token )
 		);

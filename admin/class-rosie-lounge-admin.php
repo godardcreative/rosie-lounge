@@ -219,7 +219,7 @@ class Rosie_Lounge_Admin {
 			array(
 				'status'    => $video['status'],
 				'duration'  => Rosie_Lounge_Class_Model::format_length( (int) $video['duration'] ),
-				'thumbnail' => esc_url_raw( $video['thumbnail'] ),
+				'thumbnail' => esc_url_raw( 'ready' === $video['status'] ? Rosie_Lounge_Cloudflare::thumbnail_url( $video['uid'], 360 ) : '' ),
 			)
 		);
 	}

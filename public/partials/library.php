@@ -87,7 +87,7 @@ $rosie_lounge_any    = $active || $length;
 					<a class="rl-card__link" href="<?php echo esc_url( get_permalink( $rosie_lounge_class ) ); ?>">
 						<span class="rl-card__media">
 							<?php if ( $rosie_lounge_thumb ) : ?>
-								<img src="<?php echo esc_url( add_query_arg( 'height', 480, $rosie_lounge_thumb ) ); ?>" alt="" loading="lazy" decoding="async" />
+								<img src="<?php echo esc_url( $rosie_lounge_thumb ); ?>" alt="" loading="lazy" decoding="async" />
 							<?php endif; ?>
 							<?php if ( $rosie_lounge_len ) : ?>
 								<span class="rl-card__length"><?php echo esc_html( $rosie_lounge_len ); ?></span>
