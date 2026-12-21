@@ -179,7 +179,10 @@
 }
 
 /* Divi pads lists inside page content; the element selector outranks it. */
-.rl ul.rl-grid {
+#main-content .rl ul.rl-grid,
+#main-content .rl ul.rl-tags,
+.rl ul.rl-grid,
+.rl ul.rl-tags {
 	margin: 0;
 	padding: 0;
 }

@@ -1,3 +1,6 @@
+= 0.2.4 - 2026-12-21 =
+* Card grid and tag pills reset Divi list padding, which uses an ID selector.
+
 = 0.2.3 - 2026-12-21 =
 * Library page: hides Divi's repeated page title, cream background, cards no longer indented by Divi list padding.
 
