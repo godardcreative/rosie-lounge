@@ -41,12 +41,10 @@ $rosie_lounge_back = $this->library_url();
 			<div class="rl-class__note">
 				<?php echo $this->note_html( $post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content output. ?>
 			</div>
+		<?php elseif ( $user_id ) : ?>
+			<?php echo $this->members_message(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in members_message(). ?>
 		<?php else : ?>
-			<?php
-			echo $user_id // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helpers.
-				? $this->members_message()
-				: $this->locked_message( (string) get_permalink( $post_id ) );
-			?>
+			<?php echo $this->locked_message( (string) get_permalink( $post_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in locked_message(). ?>
 		<?php endif; ?>
 	</div>
 </div>
