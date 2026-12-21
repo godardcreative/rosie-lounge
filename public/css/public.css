@@ -260,8 +260,11 @@
 
 /* ---------- Class page ---------- */
 
+/* Divi paints #main-content white; the id selector wins that back. */
+#main-content.rl-main,
 .rl-main {
-	background: var(--rl-cream);
+	min-height: 60vh;
+	background: #f9f5f2;
 }
 
 .rl-class {

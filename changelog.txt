@@ -1,3 +1,6 @@
+= 0.2.1 - 2026-12-21 =
+* Class pages show the cream background; Divi was painting that area white.
+
 = 0.2.0 - 2026-12-21 =
 * New look for the library and class pages, built from the Movement Library design: coral header band, filter dropdowns, length pills, card grid with lengths on the thumbnails.
 * Class pages use the plugin's own template inside the theme header and footer: back link, player, title, tag pills, Rosie's note.
