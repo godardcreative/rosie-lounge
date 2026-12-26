@@ -99,6 +99,38 @@ $rosie_lounge_library   = absint( get_option( 'rosie_lounge_library_page', 0 ) )
 			</tr>
 		</table>
 
+		<h2><?php esc_html_e( 'Lounge announcements', 'rosie-lounge' ); ?></h2>
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Post new classes in', 'rosie-lounge' ); ?></th>
+				<td>
+					<?php $rosie_lounge_announce = Rosie_Lounge_Feed::announce_spaces(); ?>
+					<?php foreach ( Rosie_Lounge_Access::get_spaces() as $rosie_lounge_space ) : ?>
+						<label style="display:block;margin-bottom:4px;"><input type="checkbox" name="rosie_lounge_announce_spaces[]" value="<?php echo esc_attr( $rosie_lounge_space['id'] ); ?>" <?php checked( in_array( absint( $rosie_lounge_space['id'] ), $rosie_lounge_announce, true ) ); ?> /> <?php echo esc_html( $rosie_lounge_space['title'] ); ?></label>
+					<?php endforeach; ?>
+					<p class="description"><?php esc_html_e( 'Members of every space checked on a class can still watch it. This only decides where the post appears. Leave all unchecked to post in every space the class is in.', 'rosie-lounge' ); ?></p>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="rosie_lounge_announce_author"><?php esc_html_e( 'Posted by', 'rosie-lounge' ); ?></label></th>
+				<td>
+					<?php
+					wp_dropdown_users(
+						array(
+							'name'              => 'rosie_lounge_announce_author',
+							'id'                => 'rosie_lounge_announce_author',
+							'selected'          => Rosie_Lounge_Feed::announce_author(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							'capability'        => array( 'publish_posts' ),
+							'show_option_none'  => esc_html__( 'Whoever made the class', 'rosie-lounge' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							'option_none_value' => '0',
+						)
+					);
+					?>
+					<p class="description"><?php esc_html_e( 'They must be a member of the space, or the post is skipped and logged.', 'rosie-lounge' ); ?></p>
+				</td>
+			</tr>
+		</table>
+
 		<h2><?php esc_html_e( 'Phone upload page', 'rosie-lounge' ); ?></h2>
 		<p>
 			<?php esc_html_e( 'Rosie can add a class from her phone at:', 'rosie-lounge' ); ?>

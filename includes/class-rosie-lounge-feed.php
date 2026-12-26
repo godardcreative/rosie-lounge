@@ -33,6 +33,24 @@ class Rosie_Lounge_Feed {
 	}
 
 	/**
+	 * Spaces new classes are announced in. Empty means every space the class is in.
+	 *
+	 * @return int[]
+	 */
+	public static function announce_spaces() {
+		return array_values( array_filter( array_map( 'absint', (array) get_option( 'rosie_lounge_announce_spaces', array() ) ) ) );
+	}
+
+	/**
+	 * Who announcements are posted as. 0 means the class author.
+	 *
+	 * @return int
+	 */
+	public static function announce_author() {
+		return absint( get_option( 'rosie_lounge_announce_author', 0 ) );
+	}
+
+	/**
 	 * Announce to every allowed space not yet announced. Safe to call repeatedly.
 	 *
 	 * @param int $post_id Class ID.
@@ -58,9 +76,14 @@ class Rosie_Lounge_Feed {
 			return $results;
 		}
 
-		$allowed   = Rosie_Lounge_Class_Model::get_space_ids( $post_id );
+		$allowed = Rosie_Lounge_Class_Model::get_space_ids( $post_id );
+		// Members of every checked space can watch; the post goes only where announcements belong.
+		$targets = self::announce_spaces();
+		if ( $targets && array_intersect( $allowed, $targets ) ) {
+			$allowed = array_values( array_intersect( $allowed, $targets ) );
+		}
 		$announced = Rosie_Lounge_Class_Model::get_space_ids( $post_id, Rosie_Lounge_Class_Model::META_ANNOUNCED );
-		$author_id = absint( $post->post_author );
+		$author_id = self::announce_author() && get_userdata( self::announce_author() ) ? self::announce_author() : absint( $post->post_author );
 
 		foreach ( array_diff( $allowed, $announced ) as $space_id ) {
 			if ( ! \FluentCommunity\App\Services\Helper::isUserInSpace( $author_id, $space_id ) ) {

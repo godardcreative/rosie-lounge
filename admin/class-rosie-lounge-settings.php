@@ -106,6 +106,12 @@ class Rosie_Lounge_Settings {
 		$library = isset( $_POST['rosie_lounge_library_page'] ) ? absint( $_POST['rosie_lounge_library_page'] ) : 0;
 		update_option( 'rosie_lounge_library_page', $library, false );
 
+		$valid    = array_map( 'absint', wp_list_pluck( Rosie_Lounge_Access::get_spaces(), 'id' ) );
+		$announce = isset( $_POST['rosie_lounge_announce_spaces'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['rosie_lounge_announce_spaces'] ) ) : array();
+		update_option( 'rosie_lounge_announce_spaces', array_values( array_intersect( $announce, $valid ) ), false );
+		$author = isset( $_POST['rosie_lounge_announce_author'] ) ? absint( $_POST['rosie_lounge_announce_author'] ) : 0;
+		update_option( 'rosie_lounge_announce_author', ( $author && user_can( $author, 'publish_posts' ) ) ? $author : 0, false );
+
 		Rosie_Lounge_Log::write( 'settings', sprintf( 'Settings saved by user %d.', get_current_user_id() ) );
 
 		wp_safe_redirect(

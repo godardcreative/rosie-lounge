@@ -1,3 +1,6 @@
+= 0.4.2 - 2026-12-26 =
+* Settings choose which spaces new classes are posted in and who the post comes from. Members of every space on a class can still watch it.
+
 = 0.4.1 - 2026-12-26 =
 * Fix: the sign-up form now recognizes when it is sent.
 
