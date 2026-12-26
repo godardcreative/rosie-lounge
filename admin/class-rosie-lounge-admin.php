@@ -144,6 +144,9 @@ class Rosie_Lounge_Admin {
 					'ready'      => __( 'Ready to watch.', 'rosie-lounge' ),
 					'failed'     => __( 'The upload stopped. Choose the same file again to pick up where it left off.', 'rosie-lounge' ),
 					'saveFirst'  => __( 'Save the class as a draft first, then upload.', 'rosie-lounge' ),
+					'checking'   => __( 'Checking the Drive link…', 'rosie-lounge' ),
+					'copying'    => __( 'Cloudflare is copying the video from Google Drive. You can close this page; the class finishes on its own.', 'rosie-lounge' ),
+					'needLink'   => __( 'Paste the Google Drive link to the video first.', 'rosie-lounge' ),
 					'leave'      => __( 'A video is still uploading. Leaving now will pause it.', 'rosie-lounge' ),
 				),
 			)
@@ -188,6 +191,44 @@ class Rosie_Lounge_Admin {
 				'uid'       => $upload['uid'],
 			)
 		);
+	}
+
+	/**
+	 * AJAX: have Cloudflare copy this class's video from a Google Drive link.
+	 */
+	public function ajax_drive_copy() {
+		check_ajax_referer( 'rosie_lounge_ajax', 'nonce' );
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+		if ( ! $post_id || Rosie_Lounge_Class_Model::POST_TYPE !== get_post_type( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			wp_send_json_error( array( 'message' => __( 'Not allowed.', 'rosie-lounge' ) ), 403 );
+		}
+		$link = isset( $_POST['drive_link'] ) ? esc_url_raw( wp_unslash( $_POST['drive_link'] ) ) : '';
+		$url  = Rosie_Lounge_Cloudflare::drive_download_url( $link );
+		if ( ! is_wp_error( $url ) ) {
+			$check = Rosie_Lounge_Cloudflare::check_drive_file( $url );
+			if ( is_wp_error( $check ) ) {
+				$url = $check;
+			}
+		}
+		if ( is_wp_error( $url ) ) {
+			wp_send_json_error( array( 'message' => $url->get_error_message() ), 400 );
+		}
+
+		$uid = Rosie_Lounge_Cloudflare::copy_from_url( $url, get_the_title( $post_id ) );
+		if ( is_wp_error( $uid ) ) {
+			wp_send_json_error( array( 'message' => $uid->get_error_message() ), 502 );
+		}
+		Rosie_Lounge_Class_Model::save_video(
+			$post_id,
+			array(
+				'uid'    => $uid,
+				'status' => 'uploading',
+			)
+		);
+		Rosie_Lounge_Log::write( 'cloudflare', sprintf( 'Class %d: copy from Google Drive started by user %d.', $post_id, get_current_user_id() ) );
+		Rosie_Lounge_Watcher::schedule( $post_id );
+
+		wp_send_json_success( array( 'uid' => $uid ) );
 	}
 
 	/**

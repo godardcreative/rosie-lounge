@@ -53,6 +53,17 @@ wp_nonce_field( 'rosie_lounge_save_meta_' . $post->ID, 'rosie_lounge_meta_nonce'
 		<p class="description"><?php esc_html_e( 'The file goes straight to Cloudflare. Keep this tab open until the bar fills. If it stops, choose the same file again and it picks up where it left off.', 'rosie-lounge' ); ?></p>
 	</div>
 
+	<div class="rosie-lounge-video__drive">
+		<p>
+			<label for="rosie-lounge-drive"><strong><?php esc_html_e( 'Or copy it from Google Drive', 'rosie-lounge' ); ?></strong></label><br />
+			<input type="url" id="rosie-lounge-drive" class="large-text" placeholder="https://drive.google.com/file/d/…" autocomplete="off" spellcheck="false" />
+		</p>
+		<p>
+			<button type="button" class="button rosie-lounge-video__drive-go" <?php disabled( ! Rosie_Lounge_Cloudflare::is_configured() ); ?>><?php esc_html_e( 'Copy from Drive', 'rosie-lounge' ); ?></button>
+		</p>
+		<p class="description"><?php esc_html_e( 'Best for long classes. Put the video in Drive, set it (or its folder) to Anyone with the link, and paste the link here. Cloudflare copies it straight from Google, so this page can be closed.', 'rosie-lounge' ); ?></p>
+	</div>
+
 	<details class="rosie-lounge-video__existing">
 		<summary><?php esc_html_e( 'Use a video already in Cloudflare', 'rosie-lounge' ); ?></summary>
 		<p>

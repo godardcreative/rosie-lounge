@@ -93,6 +93,7 @@ class Rosie_Lounge {
 		$this->loader->add_action( 'admin_notices', $admin, 'notices' );
 		$this->loader->add_action( 'wp_ajax_rosie_lounge_create_upload', $admin, 'ajax_create_upload' );
 		$this->loader->add_action( 'wp_ajax_rosie_lounge_refresh_video', $admin, 'ajax_refresh_video' );
+		$this->loader->add_action( 'wp_ajax_rosie_lounge_drive_copy', $admin, 'ajax_drive_copy' );
 		$this->loader->add_filter( 'manage_' . Rosie_Lounge_Class_Model::POST_TYPE . '_posts_columns', $admin, 'columns' );
 		$this->loader->add_action( 'manage_' . Rosie_Lounge_Class_Model::POST_TYPE . '_posts_custom_column', $admin, 'column_value', 10, 2 );
 	}

@@ -220,7 +220,45 @@
 		}
 	);
 
-	if ( box.getAttribute( 'data-status' ) === 'processing' ) {
+	var driveInput = box.querySelector( '#rosie-lounge-drive' );
+	var driveBtn   = box.querySelector( '.rosie-lounge-video__drive-go' );
+	driveBtn.addEventListener(
+		'click',
+		function () {
+			var link = ( driveInput.value || '' ).trim();
+			if ( ! link ) {
+				say( RosieLounge.i18n.needLink );
+				return;
+			}
+			if ( box.getAttribute( 'data-saved' ) !== '1' ) {
+				say( RosieLounge.i18n.saveFirst );
+				return;
+			}
+			driveBtn.disabled = true;
+			say( RosieLounge.i18n.checking );
+			post( 'rosie_lounge_drive_copy', { drive_link: link } )
+				.then(
+					function () {
+						say( RosieLounge.i18n.copying );
+						refreshBtn.disabled = false;
+						driveInput.value    = '';
+						startPolling();
+					}
+				)
+				.catch(
+					function ( err ) {
+						say( err.message );
+					}
+				)
+				.then(
+					function () {
+						driveBtn.disabled = false;
+					}
+				);
+		}
+	);
+
+	if ( box.getAttribute( 'data-status' ) === 'processing' || box.getAttribute( 'data-status' ) === 'uploading' ) {
 		startPolling();
 	}
 } )();
