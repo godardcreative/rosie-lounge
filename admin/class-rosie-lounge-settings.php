@@ -41,6 +41,43 @@ class Rosie_Lounge_Settings {
 	}
 
 	/**
+	 * Save the sign-up link settings.
+	 */
+	public function save_join() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do that.', 'rosie-lounge' ) );
+		}
+		check_admin_referer( 'rosie_lounge_save_join', 'rosie_lounge_join_nonce' );
+
+		$current = Rosie_Lounge_Join::settings();
+		$valid   = array_map( 'absint', wp_list_pluck( Rosie_Lounge_Access::get_spaces(), 'id' ) );
+		$spaces  = isset( $_POST['rosie_lounge_join_spaces'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['rosie_lounge_join_spaces'] ) ) : array();
+		$spaces  = array_values( array_intersect( $spaces, $valid ) );
+		$renew   = ! empty( $_POST['rosie_lounge_join_renew'] ) || '' === $current['key'];
+
+		Rosie_Lounge_Join::save_settings(
+			array(
+				'enabled' => ! empty( $_POST['rosie_lounge_join_enabled'] ),
+				'key'     => $renew ? Rosie_Lounge_Join::new_key() : $current['key'],
+				'spaces'  => $spaces,
+			)
+		);
+		Rosie_Lounge_Log::write( 'settings', sprintf( 'Sign-up link settings saved by user %d%s.', get_current_user_id(), $renew ? ' (new link)' : '' ) );
+
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'post_type' => Rosie_Lounge_Class_Model::POST_TYPE,
+					'page'      => self::SLUG,
+					'updated'   => 1,
+				),
+				admin_url( 'edit.php' )
+			) . '#rosie-lounge-join'
+		);
+		exit;
+	}
+
+	/**
 	 * Save settings.
 	 */
 	public function save() {

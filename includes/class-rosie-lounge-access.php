@@ -38,7 +38,7 @@ class Rosie_Lounge_Access {
 		$table = $wpdb->prefix . 'fcom_spaces';
 		$rows  = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
-				"SELECT id, title, privacy FROM {$table} WHERE type = %s ORDER BY title ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT id, title, slug, privacy FROM {$table} WHERE type = %s ORDER BY title ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				'community'
 			),
 			ARRAY_A

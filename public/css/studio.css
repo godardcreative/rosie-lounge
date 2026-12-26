@@ -336,3 +336,30 @@ body.rls {
 		transition: none;
 	}
 }
+
+/* Sign-up link page. */
+.rls-trap {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.rls-intro {
+	margin: 0 0 24px;
+	font-size: 18px;
+}
+
+.rls-error p {
+	margin: 0;
+}
+
+.rls-error p + p {
+	margin-top: 6px;
+}
+
+.rls-center {
+	margin-top: 24px;
+	text-align: center;
+}

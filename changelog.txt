@@ -1,3 +1,7 @@
+= 0.4.0 - 2026-12-26 =
+* Private sign-up link at /join/<key>/: new people make an account and go straight into the chosen spaces; people with an account log in and are added. Registration stays closed elsewhere. Turn it on or off, choose spaces, or replace the link under Movement Library, Settings.
+* Sign-up guarded by a form check, a hidden bot field and a limit of five tries an hour per address.
+
 = 0.3.2 - 2026-12-26 =
 * The Class video box in the dashboard can copy a video from a Google Drive link, the same as Add a class. Best for long classes: Cloudflare pulls it from Google and the page can be closed.
 

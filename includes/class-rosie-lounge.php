@@ -49,6 +49,7 @@ class Rosie_Lounge {
 			'admin/class-rosie-lounge-admin.php',
 			'public/class-rosie-lounge-public.php',
 			'public/class-rosie-lounge-studio.php',
+			'public/class-rosie-lounge-join.php',
 		);
 		foreach ( $files as $file ) {
 			require_once ROSIE_LOUNGE_PATH . $file;
@@ -70,6 +71,11 @@ class Rosie_Lounge {
 		$watcher = new Rosie_Lounge_Watcher( $feed );
 		$this->loader->add_action( Rosie_Lounge_Watcher::HOOK, $watcher, 'run_check', 10, 2 );
 
+		$join = new Rosie_Lounge_Join();
+		$this->loader->add_action( 'init', $join, 'add_rewrite', 10 );
+		$this->loader->add_filter( 'query_vars', $join, 'query_vars' );
+		$this->loader->add_action( 'template_redirect', $join, 'maybe_render', 1 );
+
 		$studio = new Rosie_Lounge_Studio( $feed );
 		$this->loader->add_action( 'init', $studio, 'add_rewrite', 20 );
 		$this->loader->add_filter( 'query_vars', $studio, 'query_vars' );
@@ -85,6 +91,7 @@ class Rosie_Lounge {
 		$settings = new Rosie_Lounge_Settings();
 		$this->loader->add_action( 'admin_menu', $settings, 'add_page' );
 		$this->loader->add_action( 'admin_post_rosie_lounge_save_settings', $settings, 'save' );
+		$this->loader->add_action( 'admin_post_rosie_lounge_save_join', $settings, 'save_join' );
 
 		$admin = new Rosie_Lounge_Admin( $GLOBALS['rosie_lounge_feed'] );
 		$this->loader->add_action( 'add_meta_boxes', $admin, 'add_meta_boxes' );

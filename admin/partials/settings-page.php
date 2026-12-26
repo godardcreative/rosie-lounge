@@ -108,4 +108,40 @@ $rosie_lounge_library   = absint( get_option( 'rosie_lounge_library_page', 0 ) )
 
 		<?php submit_button( __( 'Save settings', 'rosie-lounge' ) ); ?>
 	</form>
+
+	<hr />
+	<?php $rosie_lounge_join = Rosie_Lounge_Join::settings(); ?>
+	<h2 id="rosie-lounge-join"><?php esc_html_e( 'Sign-up link', 'rosie-lounge' ); ?></h2>
+	<p><?php esc_html_e( 'One private link Rosie can text or email. People who open it make an account and go straight into the spaces checked below. Registration stays closed everywhere else.', 'rosie-lounge' ); ?></p>
+	<?php if ( $rosie_lounge_join['enabled'] && Rosie_Lounge_Join::url() ) : ?>
+		<p><strong><?php esc_html_e( 'Link to share:', 'rosie-lounge' ); ?></strong><br />
+			<input type="text" class="large-text code" readonly value="<?php echo esc_attr( Rosie_Lounge_Join::url() ); ?>" onfocus="this.select();" />
+		</p>
+	<?php elseif ( Rosie_Lounge_Join::url() ) : ?>
+		<div class="notice notice-warning inline"><p><?php esc_html_e( 'The sign-up link is turned off. Anyone who opens it sees that it is not active.', 'rosie-lounge' ); ?></p></div>
+	<?php endif; ?>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<input type="hidden" name="action" value="rosie_lounge_save_join" />
+		<?php wp_nonce_field( 'rosie_lounge_save_join', 'rosie_lounge_join_nonce' ); ?>
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Link is on', 'rosie-lounge' ); ?></th>
+				<td><label><input type="checkbox" name="rosie_lounge_join_enabled" value="1" <?php checked( $rosie_lounge_join['enabled'] ); ?> /> <?php esc_html_e( 'People can sign up with the link', 'rosie-lounge' ); ?></label></td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'New members join', 'rosie-lounge' ); ?></th>
+				<td>
+					<?php foreach ( Rosie_Lounge_Access::get_spaces() as $rosie_lounge_space ) : ?>
+						<label style="display:block;margin-bottom:4px;"><input type="checkbox" name="rosie_lounge_join_spaces[]" value="<?php echo esc_attr( $rosie_lounge_space['id'] ); ?>" <?php checked( in_array( absint( $rosie_lounge_space['id'] ), $rosie_lounge_join['spaces'], true ) ); ?> /> <?php echo esc_html( $rosie_lounge_space['title'] ); ?></label>
+					<?php endforeach; ?>
+					<p class="description"><?php esc_html_e( 'New members land in the first space checked.', 'rosie-lounge' ); ?></p>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'New link', 'rosie-lounge' ); ?></th>
+				<td><label><input type="checkbox" name="rosie_lounge_join_renew" value="1" /> <?php esc_html_e( 'Replace the link. The old one stops working right away.', 'rosie-lounge' ); ?></label></td>
+			</tr>
+		</table>
+		<?php submit_button( __( 'Save sign-up link', 'rosie-lounge' ), 'secondary' ); ?>
+	</form>
 </div>
