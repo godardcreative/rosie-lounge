@@ -1,3 +1,6 @@
+= 0.4.1 - 2026-12-26 =
+* Fix: the sign-up form now recognizes when it is sent.
+
 = 0.4.0 - 2026-12-26 =
 * Private sign-up link at /join/<key>/: new people make an account and go straight into the chosen spaces; people with an account log in and are added. Registration stays closed elsewhere. Turn it on or off, choose spaces, or replace the link under Movement Library, Settings.
 * Sign-up guarded by a form check, a hidden bot field and a limit of five tries an hour per address.

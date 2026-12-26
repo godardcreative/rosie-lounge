@@ -111,7 +111,7 @@ class Rosie_Lounge_Join {
 			exit;
 		}
 
-		if ( 'form' === $state && 'POST' === ( isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '' ) ) {
+		if ( 'form' === $state && 'post' === ( isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '' ) ) {
 			$result = $this->handle_signup( $spaces );
 			if ( is_int( $result ) ) {
 				wp_safe_redirect( $this->landing_url( $spaces ) );
