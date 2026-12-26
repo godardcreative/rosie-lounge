@@ -103,6 +103,11 @@ class Rosie_Lounge_Studio {
 				'goLive'     => __( 'It will go live by itself when it is ready, usually within a few minutes. You can close this page.', 'rosie-lounge' ),
 				'drafted'    => __( 'It is saved as a draft. Publish it from the dashboard when you are ready.', 'rosie-lounge' ),
 				'live'       => __( 'Live now.', 'rosie-lounge' ),
+				'copying'    => __( 'Got it. Cloudflare is copying the video from Google Drive.', 'rosie-lounge' ),
+				'checking'   => __( 'Checking the Drive link…', 'rosie-lounge' ),
+				'needLink'   => __( 'Paste the Google Drive link to the video first.', 'rosie-lounge' ),
+				'bigFile'    => __( 'This is a big file. Google Drive is the steadier way to send it.', 'rosie-lounge' ),
+				'minutes'    => __( 'min', 'rosie-lounge' ),
 				'leave'      => __( 'A video is still uploading. Leaving now will pause it.', 'rosie-lounge' ),
 			),
 		);
@@ -161,6 +166,22 @@ class Rosie_Lounge_Studio {
 		}
 		$publish = isset( $_POST['when'] ) && 'publish' === sanitize_key( wp_unslash( $_POST['when'] ) );
 
+		// From Google Drive: check the link before a class exists, so a bad link leaves nothing behind.
+		$drive_url = '';
+		if ( isset( $_POST['source'] ) && 'drive' === sanitize_key( wp_unslash( $_POST['source'] ) ) ) {
+			$link      = isset( $_POST['drive_link'] ) ? esc_url_raw( wp_unslash( $_POST['drive_link'] ) ) : '';
+			$drive_url = Rosie_Lounge_Cloudflare::drive_download_url( $link );
+			if ( ! is_wp_error( $drive_url ) ) {
+				$check = Rosie_Lounge_Cloudflare::check_drive_file( $drive_url );
+				if ( is_wp_error( $check ) ) {
+					$drive_url = $check;
+				}
+			}
+			if ( is_wp_error( $drive_url ) ) {
+				wp_send_json_error( array( 'message' => $drive_url->get_error_message() ), 400 );
+			}
+		}
+
 		$post_id = wp_insert_post(
 			array(
 				'post_type'   => Rosie_Lounge_Class_Model::POST_TYPE,
@@ -196,7 +217,23 @@ class Rosie_Lounge_Studio {
 			update_post_meta( $post_id, Rosie_Lounge_Feed::META_OPT_OUT, 1 );
 		}
 
-		Rosie_Lounge_Log::write( 'studio', sprintf( 'Class %d created from the phone page by user %d (%s).', $post_id, get_current_user_id(), $publish ? 'go live when ready' : 'draft' ) );
+		if ( $drive_url ) {
+			$uid = Rosie_Lounge_Cloudflare::copy_from_url( $drive_url, $title );
+			if ( is_wp_error( $uid ) ) {
+				wp_delete_post( $post_id, true );
+				wp_send_json_error( array( 'message' => $uid->get_error_message() ), 502 );
+			}
+			Rosie_Lounge_Class_Model::save_video(
+				$post_id,
+				array(
+					'uid'    => $uid,
+					'status' => 'uploading',
+				)
+			);
+			Rosie_Lounge_Watcher::schedule( $post_id );
+		}
+
+		Rosie_Lounge_Log::write( 'studio', sprintf( 'Class %d created from the phone page by user %d (%s, %s).', $post_id, get_current_user_id(), $publish ? 'go live when ready' : 'draft', $drive_url ? 'from Google Drive' : 'direct upload' ) );
 		wp_send_json_success(
 			array(
 				'postId'  => $post_id,

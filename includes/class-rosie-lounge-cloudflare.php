@@ -205,6 +205,84 @@ class Rosie_Lounge_Cloudflare {
 	}
 
 	/**
+	 * Turn a Google Drive share link into a direct download address.
+	 *
+	 * Accepts the links the Drive app copies (file/d/ID/view, open?id=ID, uc?id=ID).
+	 *
+	 * @param string $link Link as pasted.
+	 * @return string|WP_Error
+	 */
+	public static function drive_download_url( $link ) {
+		$link = trim( (string) $link );
+		$host = (string) wp_parse_url( $link, PHP_URL_HOST );
+		if ( ! preg_match( '/(^|\.)(drive|docs)\.google\.com$|^drive\.usercontent\.google\.com$/', $host ) ) {
+			return new WP_Error( 'rosie_lounge_drive_link', __( 'That does not look like a Google Drive link. In the Drive app, tap the three dots on the video, then Copy link.', 'rosie-lounge' ) );
+		}
+		if ( preg_match( '#/d/([A-Za-z0-9_-]{20,})#', $link, $m ) || preg_match( '#[?&]id=([A-Za-z0-9_-]{20,})#', $link, $m ) ) {
+			return 'https://drive.usercontent.google.com/download?id=' . rawurlencode( $m[1] ) . '&export=download&confirm=t';
+		}
+		return new WP_Error( 'rosie_lounge_drive_link', __( 'That Drive link is missing the video part. Copy the link to the video itself, not the folder.', 'rosie-lounge' ) );
+	}
+
+	/**
+	 * Check that Google will hand the file over without a sign-in, and that it is a video.
+	 *
+	 * @param string $url Direct download address from drive_download_url().
+	 * @return true|WP_Error
+	 */
+	public static function check_drive_file( $url ) {
+		$response = wp_remote_head(
+			$url,
+			array(
+				'timeout'     => 15,
+				'redirection' => 5,
+			)
+		);
+		if ( is_wp_error( $response ) ) {
+			Rosie_Lounge_Log::write( 'cloudflare', 'Drive check failed: ' . $response->get_error_message() );
+			return new WP_Error( 'rosie_lounge_drive_unreachable', __( 'Google Drive did not answer. Try again in a minute.', 'rosie-lounge' ) );
+		}
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		$type = strtolower( (string) wp_remote_retrieve_header( $response, 'content-type' ) );
+		Rosie_Lounge_Log::write( 'cloudflare', sprintf( 'Drive check -> %d %s', $code, $type ) );
+		if ( 200 !== $code || false !== strpos( $type, 'text/html' ) ) {
+			return new WP_Error( 'rosie_lounge_drive_private', __( 'Google will not share this video yet. In Drive, set the video or its folder to Anyone with the link, then try again.', 'rosie-lounge' ) );
+		}
+		if ( 0 !== strpos( $type, 'video/' ) && false === strpos( $type, 'octet-stream' ) ) {
+			return new WP_Error( 'rosie_lounge_drive_type', __( 'That link is not a video.', 'rosie-lounge' ) );
+		}
+		return true;
+	}
+
+	/**
+	 * Have Cloudflare fetch a video from an address, with the same locks as a direct upload.
+	 *
+	 * @param string $url  Address Cloudflare downloads from.
+	 * @param string $name Display name.
+	 * @return string|WP_Error Video UID.
+	 */
+	public static function copy_from_url( $url, $name ) {
+		$result = self::request(
+			'POST',
+			'stream/copy',
+			array(
+				'url'               => esc_url_raw( $url ),
+				'meta'              => array( 'name' => sanitize_text_field( $name ) ),
+				'requireSignedURLs' => true,
+				'allowedOrigins'    => self::allowed_origins(),
+			)
+		);
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+		$uid = isset( $result['uid'] ) ? Rosie_Lounge_Class_Model::clean_uid( (string) $result['uid'] ) : '';
+		if ( ! $uid ) {
+			return new WP_Error( 'rosie_lounge_copy', __( 'Cloudflare did not accept the video link.', 'rosie-lounge' ) );
+		}
+		return $uid;
+	}
+
+	/**
 	 * Video details, normalized.
 	 *
 	 * @param string $uid Video UID.

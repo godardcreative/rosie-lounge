@@ -22,6 +22,13 @@
 	var doneNote = document.getElementById( 'rls-done-note' );
 	var viewLink = document.getElementById( 'rls-view' );
 	var t = cfg.i18n;
+	var fileMeta = document.getElementById( 'rls-file-meta' );
+	var driveInput = document.getElementById( 'rls-drive' );
+	var panels = {
+		drive: document.getElementById( 'rls-panel-drive' ),
+		phone: document.getElementById( 'rls-panel-phone' ),
+	};
+	var SOURCE_KEY = 'rosieLoungeStudio:source';
 
 	// 50 MB chunks: Cloudflare wants multiples of 256 KiB and at least 5 MB.
 	var CHUNK = 52428800;
@@ -94,7 +101,7 @@
 
 	// ---- Picking: chips you can tap again to clear, and the file name. ----
 
-	document.querySelectorAll( '.rls-chip input[type="radio"]' ).forEach( function ( radio ) {
+	document.querySelectorAll( '.rls-chips .rls-chip input[type="radio"]' ).forEach( function ( radio ) {
 		var wasOn = false;
 		radio.addEventListener( 'pointerdown', function () {
 			wasOn = radio.checked;
@@ -114,12 +121,82 @@
 		return Math.max( 1, Math.round( bytes / 1048576 ) ) + ' MB';
 	}
 
+	// ---- Where the video comes from: Google Drive (default) or this phone. ----
+
+	function currentSource() {
+		var picked = form.querySelector( 'input[name="source"]:checked' );
+		return picked ? picked.value : 'drive';
+	}
+
+	function showSource( source ) {
+		show( panels.drive, source === 'drive' );
+		show( panels.phone, source === 'phone' );
+		try {
+			window.localStorage.setItem( SOURCE_KEY, source );
+		} catch ( e ) {}
+	}
+
+	( function () {
+		var saved = null;
+		try {
+			saved = window.localStorage.getItem( SOURCE_KEY );
+		} catch ( e ) {}
+		var radio = saved && form.querySelector( 'input[name="source"][value="' + saved + '"]' );
+		if ( radio ) {
+			radio.checked = true;
+		}
+		showSource( currentSource() );
+	} )();
+
+	form.querySelectorAll( 'input[name="source"]' ).forEach( function ( radio ) {
+		radio.addEventListener( 'change', function () {
+			showSource( currentSource() );
+		} );
+	} );
+
+	function minutesLabel( seconds ) {
+		return Math.max( 1, Math.round( seconds / 60 ) ) + ' ' + t.minutes;
+	}
+
 	fileInput.addEventListener( 'change', function () {
 		var file = fileInput.files && fileInput.files[ 0 ];
-		if ( file ) {
-			fileText.textContent = file.name + ' · ' + sizeLabel( file.size );
-			picker.classList.add( 'has-file' );
+		show( fileMeta, false );
+		fileMeta.classList.remove( 'rls-hint--warn' );
+		if ( ! file ) {
+			return;
 		}
+		fileText.textContent = file.name;
+		picker.classList.add( 'has-file' );
+
+		var parts = [ sizeLabel( file.size ) ];
+		var big = file.size > 2147483648;
+		function render() {
+			fileMeta.textContent = parts.join( ' · ' ) + ( big ? '. ' + t.bigFile : '' );
+			fileMeta.classList.toggle( 'rls-hint--warn', big );
+			show( fileMeta, true );
+		}
+		render();
+
+		// Read the length without loading the whole video.
+		try {
+			var probe = document.createElement( 'video' );
+			var src = URL.createObjectURL( file );
+			probe.preload = 'metadata';
+			probe.onloadedmetadata = function () {
+				if ( isFinite( probe.duration ) && probe.duration > 0 ) {
+					parts.push( minutesLabel( probe.duration ) );
+					if ( probe.videoWidth && probe.videoHeight ) {
+						parts.push( Math.min( probe.videoWidth, probe.videoHeight ) + 'p' );
+					}
+					render();
+				}
+				URL.revokeObjectURL( src );
+			};
+			probe.onerror = function () {
+				URL.revokeObjectURL( src );
+			};
+			probe.src = src;
+		} catch ( e ) {}
 	} );
 
 	// ---- Remembering an upload, so choosing the same video again resumes it. ----
@@ -167,6 +244,8 @@
 			when: ( data.get( 'when' ) || 'publish' ).toString(),
 			terms: terms,
 			spaces: spaces,
+			source: currentSource(),
+			drive_link: ( driveInput.value || '' ).trim(),
 		};
 	}
 
@@ -175,12 +254,12 @@
 		pct.textContent = percent + '%';
 	}
 
-	function finish( postId, when ) {
+	function finish( postId, when, fromDrive ) {
 		uploading = false;
 		releaseScreen();
 		show( progress, false );
 		show( done, true );
-		doneTitle.textContent = t.processing;
+		doneTitle.textContent = fromDrive ? t.copying : t.processing;
 		doneNote.textContent = when === 'publish' ? t.goLive : t.drafted;
 
 		var tries = 0;
@@ -266,6 +345,33 @@
 			fail( t.needTitle );
 			return;
 		}
+
+		if ( values.source === 'drive' ) {
+			if ( ! values.drive_link ) {
+				fail( t.needLink );
+				return;
+			}
+			show( form, false );
+			show( progress, true );
+			progressTitle.textContent = t.checking;
+			note.textContent = '';
+			pct.textContent = '';
+			bar.parentNode.hidden = true;
+			window.scrollTo( 0, 0 );
+			post( 'rosie_lounge_quick_create', values )
+				.then( function ( res ) {
+					finish( res.postId, values.when, true );
+				} )
+				.catch( function ( err ) {
+					show( progress, false );
+					bar.parentNode.hidden = false;
+					show( form, true );
+					fail( err.message );
+				} );
+			return;
+		}
+
+		bar.parentNode.hidden = false;
 		if ( ! file ) {
 			fail( t.needVideo );
 			return;

@@ -1,3 +1,7 @@
+= 0.3.1 - 2026-12-26 =
+* Add a class can take a Google Drive link. The site checks Google will share it, then Cloudflare copies the video straight from Drive, so nothing has to upload from the phone page.
+* Choosing a video from the phone shows its size, length and resolution, with a nudge toward Drive for files over 2 GB.
+
 = 0.3.0 - 2026-12-21 =
 * Phone upload page at /add-class/: class name, video, tap-to-pick tags and spaces, go live or save a draft. Keeps the screen awake while uploading and resumes if the same video is chosen again. Works as a home screen icon.
 * Classes finish on their own: a background check follows each upload, publishes the class when its video is ready (if set to go live) and posts it in the Lounge.

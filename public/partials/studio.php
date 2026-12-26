@@ -53,14 +53,27 @@ $rosie_lounge_ver  = rawurlencode( ROSIE_LOUNGE_VERSION );
 			<input class="rls-input" id="rls-title" name="title" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="<?php esc_attr_e( 'Saturday mat flow', 'rosie-lounge' ); ?>" required>
 		</section>
 
-		<section class="rls-step">
-			<span class="rls-label" id="rls-video-label"><?php esc_html_e( 'Video', 'rosie-lounge' ); ?></span>
-			<label class="rls-picker" for="rls-file">
-				<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg>
-				<span class="rls-picker__text" id="rls-file-text"><?php esc_html_e( 'Choose a video', 'rosie-lounge' ); ?></span>
-			</label>
-			<input class="rls-file" id="rls-file" type="file" accept="video/*" aria-labelledby="rls-video-label">
-		</section>
+		<fieldset class="rls-step">
+			<legend class="rls-label"><?php esc_html_e( 'Video', 'rosie-lounge' ); ?></legend>
+			<div class="rls-source" role="radiogroup">
+				<label class="rls-chip"><input type="radio" name="source" value="drive" checked><span><?php esc_html_e( 'From Google Drive', 'rosie-lounge' ); ?></span></label>
+				<label class="rls-chip"><input type="radio" name="source" value="phone"><span><?php esc_html_e( 'From this phone', 'rosie-lounge' ); ?></span></label>
+			</div>
+
+			<div class="rls-panel" id="rls-panel-drive">
+				<input class="rls-input" id="rls-drive" name="drive_link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="<?php esc_attr_e( 'Paste the Drive link', 'rosie-lounge' ); ?>" aria-label="<?php esc_attr_e( 'Google Drive link', 'rosie-lounge' ); ?>">
+				<p class="rls-hint"><?php esc_html_e( 'In the Drive app, tap the three dots on the video, then Copy link. The Lounge uploads folder must be set to Anyone with the link.', 'rosie-lounge' ); ?></p>
+			</div>
+
+			<div class="rls-panel" id="rls-panel-phone" hidden>
+				<label class="rls-picker" for="rls-file">
+					<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg>
+					<span class="rls-picker__text" id="rls-file-text"><?php esc_html_e( 'Choose a video', 'rosie-lounge' ); ?></span>
+				</label>
+				<input class="rls-file" id="rls-file" type="file" accept="video/*" aria-label="<?php esc_attr_e( 'Video file', 'rosie-lounge' ); ?>">
+				<p class="rls-hint" id="rls-file-meta" hidden></p>
+			</div>
+		</fieldset>
 
 		<?php foreach ( $terms as $rosie_lounge_tax => $rosie_lounge_group ) : ?>
 			<?php if ( ! $rosie_lounge_group['terms'] ) : ?>

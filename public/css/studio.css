@@ -167,6 +167,27 @@ body.rls {
 	color: #ffffff;
 }
 
+.rls-source {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.rls-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.rls-panel[hidden],
+.rls-hint[hidden] {
+	display: none;
+}
+
+.rls-hint--warn {
+	color: #8c1d1b;
+}
+
 .rls-hint {
 	margin: 0;
 	font-size: 14px;

@@ -1,7 +1,7 @@
 === Rosie's Movement Lounge ===
 Requires at least: 6.4
 Requires PHP: 8.0
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 
 Client build for rosiemoves.com by Limantour Design Studio. Not distributed.
