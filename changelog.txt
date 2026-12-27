@@ -1,3 +1,6 @@
+= 0.6.5 - 2026-12-26 =
+* Header background matches the homepage cream.
+
 = 0.6.4 - 2026-12-26 =
 * Header links line up with the page content edges, Log in at the right, one line on desktop.
 
