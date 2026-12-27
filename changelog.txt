@@ -1,3 +1,6 @@
+= 0.6.4 - 2026-12-26 =
+* Header links line up with the page content edges, Log in at the right, one line on desktop.
+
 = 0.6.3 - 2026-12-26 =
 * Header is links only, centered, small uppercase with wide spacing and a thin line under it. The account button is outlined.
 
