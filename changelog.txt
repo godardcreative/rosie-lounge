@@ -1,3 +1,6 @@
+= 0.6.0 - 2026-12-26 =
+* Menu items linking to #lounge-account show "Log in" to visitors and "My Lounge" to members, for the site header button.
+
 = 0.5.2 - 2026-12-26 =
 * Add a class: a "+ New" button on System, Level, Apparatus and Focus adds a choice right there and selects it. Typing a name that exists picks the existing one.
 

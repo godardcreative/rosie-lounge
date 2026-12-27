@@ -373,6 +373,30 @@ class Rosie_Lounge_Public {
 	}
 
 	/**
+	 * A menu item pointing at #lounge-account becomes "Log in" for visitors and "My Lounge" for members.
+	 *
+	 * @param WP_Post[] $items Menu items.
+	 * @return WP_Post[]
+	 */
+	public function account_menu_item( $items ) {
+		foreach ( $items as $item ) {
+			if ( false === strpos( (string) $item->url, '#lounge-account' ) ) {
+				continue;
+			}
+			$item->classes   = array_merge( (array) $item->classes, array( 'rl-account' ) );
+			$lounge          = Rosie_Lounge_Access::fluent_active() ? \FluentCommunity\App\Services\Helper::baseUrl( '' ) : home_url( '/' );
+			if ( is_user_logged_in() ) {
+				$item->title = __( 'My Lounge', 'rosie-lounge' );
+				$item->url   = $lounge;
+			} else {
+				$item->title = __( 'Log in', 'rosie-lounge' );
+				$item->url   = Rosie_Lounge_Access::login_url( $lounge );
+			}
+		}
+		return $items;
+	}
+
+	/**
 	 * Send the old /movement-library/ addresses to /movement-lounge/.
 	 */
 	public function redirect_old_paths() {
