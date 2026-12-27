@@ -1,3 +1,6 @@
+= 0.6.3 - 2026-12-26 =
+* Header is links only, centered, small uppercase with wide spacing and a thin line under it. The account button is outlined.
+
 = 0.6.2 - 2026-12-26 =
 * Header lines up with the homepage content: 90% wide, up to 1260px.
 
