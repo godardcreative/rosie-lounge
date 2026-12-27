@@ -57,7 +57,9 @@
 				} );
 			} else if ( value && typeof value === 'object' ) {
 				Object.keys( value ).forEach( function ( k ) {
-					body.append( key + '[' + k + ']', value[ k ] );
+					[].concat( value[ k ] ).forEach( function ( v ) {
+						body.append( key + '[' + k + '][]', v );
+					} );
 				} );
 			} else {
 				body.append( key, value );
@@ -231,9 +233,10 @@
 		var terms = {};
 		var spaces = [];
 		data.forEach( function ( value, name ) {
-			var m = /^terms\[(.+)\]$/.exec( name );
+			var m = /^terms\[([^\]]+)\](\[\])?$/.exec( name );
 			if ( m && value ) {
-				terms[ m[ 1 ] ] = value;
+				terms[ m[ 1 ] ] = terms[ m[ 1 ] ] || [];
+				terms[ m[ 1 ] ].push( value );
 			}
 			if ( name === 'spaces[]' ) {
 				spaces.push( value );

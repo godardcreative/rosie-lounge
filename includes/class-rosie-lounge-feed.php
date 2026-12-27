@@ -130,7 +130,7 @@ class Rosie_Lounge_Feed {
 
 		$lines[] = sprintf(
 			/* translators: 1: class title, 2: class link. */
-			__( 'New class in the Movement Library: [%1$s](%2$s)', 'rosie-lounge' ),
+			__( 'New class in the Movement Lounge: [%1$s](%2$s)', 'rosie-lounge' ),
 			wp_strip_all_tags( get_the_title( $post ) ),
 			esc_url( get_permalink( $post ) )
 		);

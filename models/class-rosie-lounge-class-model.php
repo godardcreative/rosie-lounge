@@ -44,12 +44,12 @@ class Rosie_Lounge_Class_Model {
 					'search_items'       => __( 'Search Classes', 'rosie-lounge' ),
 					'not_found'          => __( 'No classes yet.', 'rosie-lounge' ),
 					'not_found_in_trash' => __( 'No classes in the trash.', 'rosie-lounge' ),
-					'menu_name'          => __( 'Movement Library', 'rosie-lounge' ),
+					'menu_name'          => __( 'Movement Lounge', 'rosie-lounge' ),
 				),
 				'public'          => true,
 				'has_archive'     => false, // The library is a page with [rosie_lounge_library], so Divi can style it.
 				'rewrite'         => array(
-					'slug'       => 'movement-library',
+					'slug'       => 'movement-lounge',
 					'with_front' => false,
 				),
 				'menu_icon'       => 'dashicons-video-alt3',

@@ -18,7 +18,7 @@ $rosie_lounge_back = $this->library_url();
 	<?php if ( $rosie_lounge_back ) : ?>
 		<a class="rl-back" href="<?php echo esc_url( $rosie_lounge_back ); ?>">
 			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-			<?php esc_html_e( 'Movement Library', 'rosie-lounge' ); ?>
+			<?php esc_html_e( 'Movement Lounge', 'rosie-lounge' ); ?>
 		</a>
 	<?php endif; ?>
 

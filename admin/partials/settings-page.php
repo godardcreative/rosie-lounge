@@ -14,7 +14,7 @@ $rosie_lounge_has_token = '' !== (string) get_option( 'rosie_lounge_cf_api_token
 $rosie_lounge_library   = absint( get_option( 'rosie_lounge_library_page', 0 ) );
 ?>
 <div class="wrap">
-	<h1><?php esc_html_e( 'Movement Library Settings', 'rosie-lounge' ); ?></h1>
+	<h1><?php esc_html_e( 'Movement Lounge Settings', 'rosie-lounge' ); ?></h1>
 
 	<?php if ( isset( $_GET['updated'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
 		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'rosie-lounge' ); ?></p></div>

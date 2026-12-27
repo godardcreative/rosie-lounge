@@ -112,6 +112,7 @@ class Rosie_Lounge {
 		$public                         = new Rosie_Lounge_Public();
 		$GLOBALS['rosie_lounge_public'] = $public;
 		$this->loader->add_filter( 'template_include', $public, 'class_template', 99 );
+		$this->loader->add_action( 'template_redirect', $public, 'redirect_old_paths', 0 );
 		$this->loader->add_action( 'init', $public, 'register_shortcodes' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $public, 'register_assets' );
 		$this->loader->add_filter( 'the_content', $public, 'single_content', 20 );

@@ -126,7 +126,7 @@ class Rosie_Lounge_Public {
 			array(
 				'hero'    => 'yes',
 				'eyebrow' => __( "Rosie's Movement Lounge", 'rosie-lounge' ),
-				'title'   => __( 'Movement Library', 'rosie-lounge' ),
+				'title'   => __( 'Movement Lounge', 'rosie-lounge' ),
 				'intro'   => __( 'Classes with Rosie, whenever you have the time. Pick a length, a level, and press play.', 'rosie-lounge' ),
 			),
 			(array) $atts,
@@ -373,7 +373,21 @@ class Rosie_Lounge_Public {
 	}
 
 	/**
-	 * Library page URL, when it is published.
+	 * Send the old /movement-library/ addresses to /movement-lounge/.
+	 */
+	public function redirect_old_paths() {
+		if ( ! is_404() ) {
+			return;
+		}
+		$path = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH );
+		if ( preg_match( '#^/movement-library(/.*)?$#', $path, $m ) ) {
+			wp_safe_redirect( home_url( '/movement-lounge' . ( isset( $m[1] ) ? $m[1] : '/' ) ), 301 );
+			exit;
+		}
+	}
+
+	/**
+	 * Library page address, or '' when it is not published.
 	 *
 	 * @return string
 	 */

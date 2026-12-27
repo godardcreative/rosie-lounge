@@ -10,7 +10,7 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 /**
- * Cloudflare connection settings under Movement Library, Settings.
+ * Cloudflare connection settings under Movement Lounge, Settings.
  */
 class Rosie_Lounge_Settings {
 
@@ -22,7 +22,7 @@ class Rosie_Lounge_Settings {
 	public function add_page() {
 		add_submenu_page(
 			'edit.php?post_type=' . Rosie_Lounge_Class_Model::POST_TYPE,
-			__( 'Movement Library Settings', 'rosie-lounge' ),
+			__( 'Movement Lounge Settings', 'rosie-lounge' ),
 			__( 'Settings', 'rosie-lounge' ),
 			'manage_options',
 			self::SLUG,

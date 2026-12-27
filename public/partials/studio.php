@@ -44,7 +44,7 @@ $rosie_lounge_ver  = rawurlencode( ROSIE_LOUNGE_VERSION );
 
 <main class="rls-main">
 	<?php if ( ! $data['configured'] ) : ?>
-		<p class="rls-alert"><?php esc_html_e( 'Cloudflare is not connected yet, so videos cannot be uploaded. Andrea can fix this under Movement Library, Settings.', 'rosie-lounge' ); ?></p>
+		<p class="rls-alert"><?php esc_html_e( 'Cloudflare is not connected yet, so videos cannot be uploaded. Andrea can fix this under Movement Lounge, Settings.', 'rosie-lounge' ); ?></p>
 	<?php endif; ?>
 
 	<form class="rls-form" id="rls-form" novalidate>
@@ -80,11 +80,15 @@ $rosie_lounge_ver  = rawurlencode( ROSIE_LOUNGE_VERSION );
 				<?php continue; ?>
 			<?php endif; ?>
 			<fieldset class="rls-step rls-chips" data-tax="<?php echo esc_attr( $rosie_lounge_tax ); ?>">
-				<legend class="rls-label"><?php echo esc_html( $rosie_lounge_group['label'] ); ?> <span class="rls-optional"><?php esc_html_e( 'optional', 'rosie-lounge' ); ?></span></legend>
+				<legend class="rls-label"><?php echo esc_html( $rosie_lounge_group['label'] ); ?> <span class="rls-optional"><?php echo $rosie_lounge_group['multi'] ? esc_html__( 'pick any', 'rosie-lounge' ) : esc_html__( 'optional', 'rosie-lounge' ); ?></span></legend>
 				<div class="rls-chips__row">
 					<?php foreach ( $rosie_lounge_group['terms'] as $rosie_lounge_term ) : ?>
 						<label class="rls-chip">
-							<input type="radio" name="terms[<?php echo esc_attr( $rosie_lounge_tax ); ?>]" value="<?php echo esc_attr( $rosie_lounge_term->term_id ); ?>">
+							<?php if ( $rosie_lounge_group['multi'] ) : ?>
+								<input type="checkbox" name="terms[<?php echo esc_attr( $rosie_lounge_tax ); ?>][]" value="<?php echo esc_attr( $rosie_lounge_term->term_id ); ?>">
+							<?php else : ?>
+								<input type="radio" name="terms[<?php echo esc_attr( $rosie_lounge_tax ); ?>]" value="<?php echo esc_attr( $rosie_lounge_term->term_id ); ?>">
+							<?php endif; ?>
 							<span><?php echo esc_html( $rosie_lounge_term->name ); ?></span>
 						</label>
 					<?php endforeach; ?>

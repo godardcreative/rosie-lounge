@@ -115,7 +115,7 @@ class Rosie_Lounge_Cloudflare {
 	 */
 	private static function request( $method, $path, array $body = array(), array $headers = array(), $raw = false ) {
 		if ( ! self::is_configured() ) {
-			return new WP_Error( 'rosie_lounge_not_configured', __( 'Cloudflare is not connected yet. Add the account ID and API token under Movement Library, Settings.', 'rosie-lounge' ) );
+			return new WP_Error( 'rosie_lounge_not_configured', __( 'Cloudflare is not connected yet. Add the account ID and API token under Movement Lounge, Settings.', 'rosie-lounge' ) );
 		}
 
 		$args = array(

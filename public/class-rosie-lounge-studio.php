@@ -129,6 +129,8 @@ class Rosie_Lounge_Studio {
 			$terms[ $taxonomy ] = array(
 				'label' => $label,
 				'terms' => is_array( $list ) ? $list : array(),
+				// A class can be Pilates and Gyrokinesis, on the mat with props. Level stays one choice.
+				'multi' => Rosie_Lounge_Class_Model::TAX_LEVEL !== $taxonomy,
 			);
 		}
 
@@ -199,9 +201,20 @@ class Rosie_Lounge_Studio {
 		// One term per group, by ID, and only terms of our own taxonomies.
 		$picked = isset( $_POST['terms'] ) ? (array) wp_unslash( $_POST['terms'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each value is cast with absint below.
 		foreach ( array( Rosie_Lounge_Class_Model::TAX_SYSTEM, Rosie_Lounge_Class_Model::TAX_LEVEL, Rosie_Lounge_Class_Model::TAX_APPARATUS, Rosie_Lounge_Class_Model::TAX_FOCUS ) as $taxonomy ) {
-			$term_id = isset( $picked[ $taxonomy ] ) ? absint( $picked[ $taxonomy ] ) : 0;
-			if ( $term_id && term_exists( $term_id, $taxonomy ) ) {
-				wp_set_object_terms( $post_id, array( $term_id ), $taxonomy, false );
+			$ids = isset( $picked[ $taxonomy ] ) ? array_map( 'absint', (array) $picked[ $taxonomy ] ) : array();
+			if ( Rosie_Lounge_Class_Model::TAX_LEVEL === $taxonomy ) {
+				$ids = array_slice( $ids, 0, 1 );
+			}
+			$ids = array_values(
+				array_filter(
+					$ids,
+					function ( $id ) use ( $taxonomy ) {
+						return $id && term_exists( $id, $taxonomy );
+					}
+				)
+			);
+			if ( $ids ) {
+				wp_set_object_terms( $post_id, $ids, $taxonomy, false );
 			}
 		}
 
