@@ -12,7 +12,7 @@
 .rl-site-footer .et-menu { justify-content: flex-end; }
 .rl-site-header .et-menu li, .rl-site-footer .et-menu li { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex; align-items: center; }
 .rl-site-header .et-menu li.rl-account { margin-left: auto !important; }
-.rl-site-header .et-menu a { display: inline-block; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #181d22 !important; text-decoration: none; line-height: 1 !important; padding: 0 !important; }
+.rl-site-header .et-menu a { display: inline-block; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #181d22 !important; text-decoration: none; line-height: 1 !important; padding: 11px 0 !important; border: 1px solid transparent; }
 .rl-site-header .et-menu a:hover { color: #e34441 !important; }
 .rl-site-header .et-menu li.rl-account a { border: 1px solid #181d22; padding: 11px 20px !important; }
 .rl-site-header .et-menu li.rl-account a:hover { background: #181d22; color: #f9f5f2 !important; }

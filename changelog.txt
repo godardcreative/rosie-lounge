@@ -1,3 +1,6 @@
+= 0.6.9 - 2026-12-26 =
+* Header links and the account button share one baseline.
+
 = 0.6.8 - 2026-12-26 =
 * Header: account button sits level with the links and at the right edge; Divi menu spacing overridden.
 
