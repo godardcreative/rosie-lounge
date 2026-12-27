@@ -10,11 +10,11 @@
 .rl-site-header .et-menu, .rl-site-footer .et-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 40px; list-style: none !important; margin: 0 !important; padding: 0 !important; }
 .rl-site-header .et-menu { width: 100%; justify-content: flex-start; }
 .rl-site-footer .et-menu { justify-content: flex-end; }
-.rl-site-header .et-menu li, .rl-site-footer .et-menu li { list-style: none !important; margin: 0; padding: 0; }
-.rl-site-header .et-menu li.rl-account { margin-left: auto; }
-.rl-site-header .et-menu a { display: inline-block; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #181d22 !important; text-decoration: none; line-height: 1; }
+.rl-site-header .et-menu li, .rl-site-footer .et-menu li { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex; align-items: center; }
+.rl-site-header .et-menu li.rl-account { margin-left: auto !important; }
+.rl-site-header .et-menu a { display: inline-block; font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #181d22 !important; text-decoration: none; line-height: 1 !important; padding: 0 !important; }
 .rl-site-header .et-menu a:hover { color: #e34441 !important; }
-.rl-site-header .et-menu li.rl-account a { border: 1px solid #181d22; padding: 10px 20px; }
+.rl-site-header .et-menu li.rl-account a { border: 1px solid #181d22; padding: 11px 20px !important; }
 .rl-site-header .et-menu li.rl-account a:hover { background: #181d22; color: #f9f5f2 !important; }
 .rl-site-footer { background: #181d22 !important; padding: 48px 0 16px !important; }
 .rl-site-footer .et_pb_row { width: 90%; max-width: 1200px; padding: 0 0 24px !important; }
@@ -28,8 +28,8 @@
 	.rl-site-header .et_pb_row { padding: 16px 0 !important; }
 	.rl-site-header .et-menu { gap: 12px 22px; }
 	.rl-site-header .et-menu a { font-size: 12px; letter-spacing: 0.1em; }
-	.rl-site-header .et-menu li.rl-account { margin-left: 0; }
-	.rl-site-header .et-menu li.rl-account a { padding: 8px 14px; }
+	.rl-site-header .et-menu li.rl-account { margin-left: 0 !important; }
+	.rl-site-header .et-menu li.rl-account a { padding: 9px 14px !important; }
 	.rl-site-footer .et_pb_menu__wrap, .rl-site-footer .et-menu { justify-content: flex-start; }
 }
 

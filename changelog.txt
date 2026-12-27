@@ -1,3 +1,6 @@
+= 0.6.8 - 2026-12-26 =
+* Header: account button sits level with the links and at the right edge; Divi menu spacing overridden.
+
 = 0.6.7 - 2026-12-26 =
 * Header hidden on the homepage.
 
