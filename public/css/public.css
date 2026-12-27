@@ -535,3 +535,21 @@ body:has(.rl-library) #main-content {
 		transform: none;
 	}
 }
+
+/* Divi sections that hold the header or the class list sit flush and take the page's cream. */
+#main-content .et_pb_section:has(.rl-hero),
+#main-content .et_pb_section:has(.rl-library) {
+	padding-top: 0;
+	padding-bottom: 0;
+	background-color: transparent;
+}
+
+#main-content .et_pb_section:has(.rl-library) {
+	padding-bottom: 64px;
+}
+
+#main-content .et_pb_row:has(.rl-hero),
+#main-content .et_pb_row:has(.rl-library) {
+	padding-top: 0;
+	padding-bottom: 0;
+}

@@ -1,3 +1,6 @@
+= 0.5.1 - 2026-12-26 =
+* Divi sections holding the Movement Lounge header or class list sit flush, with no white band.
+
 = 0.5.0 - 2026-12-26 =
 * Renamed to Movement Lounge throughout. Class pages move to /movement-lounge/<class>/; old /movement-library/ addresses redirect there.
 * Add a class: System, Apparatus and Focus take more than one choice, so a class can be Pilates and Gyrokinesis. Level stays one choice.
