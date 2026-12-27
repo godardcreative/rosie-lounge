@@ -32,3 +32,6 @@
 	.rl-site-header .et-menu li.rl-account a { padding: 8px 14px; }
 	.rl-site-footer .et_pb_menu__wrap, .rl-site-footer .et-menu { justify-content: flex-start; }
 }
+
+/* No header on the homepage. */
+body.home .et-l--header, body.home .rl-site-header { display: none !important; }
