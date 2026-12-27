@@ -1,6 +1,6 @@
 /* Site header and footer for rosiemoves.com. The header and footer content lives in Divi, Theme Builder. */
 .rl-site-header { background: #f9f5f2 !important; border-bottom: 1px solid #e4dcd4; padding: 0 !important; }
-.rl-site-header .et_pb_row { display: flex; align-items: center; justify-content: space-between; width: 90%; max-width: 1200px; padding: 16px 0 !important; }
+.rl-site-header .et_pb_row { display: flex; align-items: center; justify-content: space-between; width: 90% !important; max-width: 1260px !important; padding: 16px 0 !important; }
 .rl-site-header .et_pb_column { margin: 0 !important; width: auto !important; }
 .rl-site-header .et_pb_column_2_3 { flex: 1; }
 .rl-site-header__brand p { margin: 0; padding: 0; font-family: 'DM Serif Text', Georgia, serif; font-size: 24px; line-height: 1.2; }

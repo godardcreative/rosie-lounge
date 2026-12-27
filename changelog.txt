@@ -1,3 +1,6 @@
+= 0.6.2 - 2026-12-26 =
+* Header lines up with the homepage content: 90% wide, up to 1260px.
+
 = 0.6.1 - 2026-12-26 =
 * Site header and footer styles load on every page from public/css/site.css. Divi on this site does not print Additional CSS or Theme Options CSS.
 
