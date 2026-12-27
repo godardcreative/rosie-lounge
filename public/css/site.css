@@ -1,0 +1,33 @@
+/* Site header and footer for rosiemoves.com. The header and footer content lives in Divi, Theme Builder. */
+.rl-site-header { background: #f9f5f2 !important; border-bottom: 1px solid #e4dcd4; padding: 0 !important; }
+.rl-site-header .et_pb_row { display: flex; align-items: center; justify-content: space-between; width: 90%; max-width: 1200px; padding: 16px 0 !important; }
+.rl-site-header .et_pb_column { margin: 0 !important; width: auto !important; }
+.rl-site-header .et_pb_column_2_3 { flex: 1; }
+.rl-site-header__brand p { margin: 0; padding: 0; font-family: 'DM Serif Text', Georgia, serif; font-size: 24px; line-height: 1.2; }
+.rl-site-header__brand a { color: #181d22 !important; text-decoration: none; }
+.rl-site-header .et_pb_menu, .rl-site-footer .et_pb_menu { background: transparent !important; padding: 0 !important; }
+.rl-site-header .et_mobile_nav_menu, .rl-site-footer .et_mobile_nav_menu { display: none !important; }
+.rl-site-header .et_pb_menu__wrap, .rl-site-footer .et_pb_menu__wrap { display: flex; justify-content: flex-end; }
+.rl-site-header .et-menu, .rl-site-footer .et-menu { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 28px; list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.rl-site-header .et-menu li, .rl-site-footer .et-menu li { list-style: none !important; margin: 0; padding: 0; }
+.rl-site-header .et-menu a { display: inline-block; font-family: 'Jost', sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0.02em; color: #181d22 !important; text-decoration: none; }
+.rl-site-header .et-menu a:hover { color: #e34441 !important; }
+.rl-site-header .et-menu li.rl-account a { background: #e34441; color: #ffffff !important; padding: 10px 20px; border-radius: 22px; }
+.rl-site-header .et-menu li.rl-account a:hover { background: #c9302d; color: #ffffff !important; }
+.rl-site-footer { background: #181d22 !important; padding: 48px 0 16px !important; }
+.rl-site-footer .et_pb_row { width: 90%; max-width: 1200px; padding: 0 0 24px !important; }
+.rl-site-footer, .rl-site-footer p { color: #f9f5f2; font-family: 'Jost', sans-serif; font-size: 15px; }
+.rl-site-footer p.rl-site-footer__name { font-family: 'DM Serif Text', Georgia, serif; font-size: 24px; margin-bottom: 6px; color: #ffffff; }
+.rl-site-footer .et-menu a { font-family: 'Jost', sans-serif; font-size: 15px; color: #f9f5f2 !important; text-decoration: none; }
+.rl-site-footer .et-menu a:hover { color: #ffffff !important; text-decoration: underline; }
+.rl-site-footer .et-menu li.rl-account a { color: #f9f5f2 !important; }
+.rl-site-footer__legal p { font-size: 13px; opacity: 0.7; padding-top: 16px; border-top: 1px solid rgba(249, 245, 242, 0.15); }
+@media (max-width: 980px) {
+	.rl-site-header .et_pb_row { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 0 !important; }
+	.rl-site-header .et_pb_column_2_3 { width: 100% !important; }
+	.rl-site-header .et_pb_menu__wrap, .rl-site-header .et-menu { justify-content: flex-start; }
+	.rl-site-header .et-menu { gap: 8px 20px; }
+	.rl-site-header .et-menu a { font-size: 14px; }
+	.rl-site-header .et-menu li.rl-account a { padding: 8px 16px; }
+	.rl-site-footer .et_pb_menu__wrap, .rl-site-footer .et-menu { justify-content: flex-start; }
+}

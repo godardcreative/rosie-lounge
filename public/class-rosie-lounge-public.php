@@ -373,6 +373,13 @@ class Rosie_Lounge_Public {
 	}
 
 	/**
+	 * Header and footer styles, on every page.
+	 */
+	public function site_styles() {
+		wp_enqueue_style( 'rosie-lounge-site', ROSIE_LOUNGE_URL . 'public/css/site.css', array(), ROSIE_LOUNGE_VERSION );
+	}
+
+	/**
 	 * A menu item pointing at #lounge-account becomes "Log in" for visitors and "My Lounge" for members.
 	 *
 	 * @param WP_Post[] $items Menu items.

@@ -115,6 +115,7 @@ class Rosie_Lounge {
 		$this->loader->add_filter( 'template_include', $public, 'class_template', 99 );
 		$this->loader->add_action( 'template_redirect', $public, 'redirect_old_paths', 0 );
 		$this->loader->add_filter( 'wp_nav_menu_objects', $public, 'account_menu_item' );
+		$this->loader->add_action( 'wp_enqueue_scripts', $public, 'site_styles' );
 		$this->loader->add_action( 'init', $public, 'register_shortcodes' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $public, 'register_assets' );
 		$this->loader->add_filter( 'the_content', $public, 'single_content', 20 );
