@@ -363,3 +363,54 @@ body.rls {
 	margin-top: 24px;
 	text-align: center;
 }
+
+/* "+ New" choice. */
+.rls-chip-add {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 18px;
+	border: 1px dashed #cfc5bb;
+	border-radius: 22px;
+	background: transparent;
+	color: #5c5550;
+	font: 500 16px "Jost", sans-serif;
+	cursor: pointer;
+}
+
+.rls-chip-add[aria-expanded="true"] {
+	border-style: solid;
+	border-color: #181d22;
+	color: #181d22;
+}
+
+.rls-new {
+	display: flex;
+	gap: 10px;
+}
+
+.rls-new[hidden] {
+	display: none;
+}
+
+.rls-new__input {
+	flex: 1;
+	min-width: 0;
+	height: 48px;
+}
+
+.rls-new__save {
+	flex: none;
+	min-height: 48px;
+	padding: 0 20px;
+	border: 0;
+	border-radius: 4px;
+	background: #181d22;
+	color: #ffffff;
+	font: 500 16px "Jost", sans-serif;
+	cursor: pointer;
+}
+
+.rls-new__save:disabled {
+	opacity: 0.5;
+}

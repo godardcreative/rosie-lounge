@@ -1,3 +1,6 @@
+= 0.5.2 - 2026-12-26 =
+* Add a class: a "+ New" button on System, Level, Apparatus and Focus adds a choice right there and selects it. Typing a name that exists picks the existing one.
+
 = 0.5.1 - 2026-12-26 =
 * Divi sections holding the Movement Lounge header or class list sit flush, with no white band.
 

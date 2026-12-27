@@ -82,6 +82,7 @@ class Rosie_Lounge {
 		$this->loader->add_action( 'template_redirect', $studio, 'maybe_render', 1 );
 		$this->loader->add_action( 'wp_ajax_rosie_lounge_quick_create', $studio, 'ajax_quick_create' );
 		$this->loader->add_action( 'wp_ajax_rosie_lounge_quick_status', $studio, 'ajax_quick_status' );
+		$this->loader->add_action( 'wp_ajax_rosie_lounge_quick_term', $studio, 'ajax_quick_term' );
 	}
 
 	/**

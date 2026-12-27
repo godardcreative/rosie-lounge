@@ -103,6 +103,7 @@ class Rosie_Lounge_Studio {
 				'goLive'     => __( 'It will go live by itself when it is ready, usually within a few minutes. You can close this page.', 'rosie-lounge' ),
 				'drafted'    => __( 'It is saved as a draft. Publish it from the dashboard when you are ready.', 'rosie-lounge' ),
 				'live'       => __( 'Live now.', 'rosie-lounge' ),
+				'needName'   => __( 'Type a name first.', 'rosie-lounge' ),
 				'copying'    => __( 'Got it. Cloudflare is copying the video from Google Drive.', 'rosie-lounge' ),
 				'checking'   => __( 'Checking the Drive link…', 'rosie-lounge' ),
 				'needLink'   => __( 'Paste the Google Drive link to the video first.', 'rosie-lounge' ),
@@ -130,7 +131,8 @@ class Rosie_Lounge_Studio {
 				'label' => $label,
 				'terms' => is_array( $list ) ? $list : array(),
 				// A class can be Pilates and Gyrokinesis, on the mat with props. Level stays one choice.
-				'multi' => Rosie_Lounge_Class_Model::TAX_LEVEL !== $taxonomy,
+				'multi'   => Rosie_Lounge_Class_Model::TAX_LEVEL !== $taxonomy,
+				'can_add' => $this->can_add_term( $taxonomy ),
 			);
 		}
 
@@ -251,6 +253,58 @@ class Rosie_Lounge_Studio {
 			array(
 				'postId'  => $post_id,
 				'editUrl' => get_edit_post_link( $post_id, 'raw' ),
+			)
+		);
+	}
+
+	/**
+	 * Whether the current user may add terms to one of our groups.
+	 *
+	 * @param string $taxonomy Taxonomy.
+	 * @return bool
+	 */
+	private function can_add_term( $taxonomy ) {
+		$tax = get_taxonomy( $taxonomy );
+		return $tax && current_user_can( self::CAPABILITY ) && current_user_can( $tax->cap->edit_terms );
+	}
+
+	/**
+	 * AJAX: add a new choice to System, Level, Apparatus or Focus. Returns the existing one if the name is taken.
+	 */
+	public function ajax_quick_term() {
+		check_ajax_referer( 'rosie_lounge_ajax', 'nonce' );
+		$taxonomy = isset( $_POST['taxonomy'] ) ? sanitize_key( wp_unslash( $_POST['taxonomy'] ) ) : '';
+		$allowed  = array( Rosie_Lounge_Class_Model::TAX_SYSTEM, Rosie_Lounge_Class_Model::TAX_LEVEL, Rosie_Lounge_Class_Model::TAX_APPARATUS, Rosie_Lounge_Class_Model::TAX_FOCUS );
+		if ( ! in_array( $taxonomy, $allowed, true ) || ! $this->can_add_term( $taxonomy ) ) {
+			wp_send_json_error( array( 'message' => __( 'Not allowed.', 'rosie-lounge' ) ), 403 );
+		}
+		$name = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+		$name = trim( mb_substr( $name, 0, 60 ) );
+		if ( '' === $name ) {
+			wp_send_json_error( array( 'message' => __( 'Type a name first.', 'rosie-lounge' ) ), 400 );
+		}
+
+		$existing = get_term_by( 'name', $name, $taxonomy );
+		if ( $existing ) {
+			wp_send_json_success(
+				array(
+					'termId' => (int) $existing->term_id,
+					'name'   => $existing->name,
+					'isNew'  => false,
+				)
+			);
+		}
+
+		$term = wp_insert_term( $name, $taxonomy );
+		if ( is_wp_error( $term ) ) {
+			wp_send_json_error( array( 'message' => $term->get_error_message() ), 400 );
+		}
+		Rosie_Lounge_Log::write( 'studio', sprintf( 'Term %d added to %s from the phone page by user %d.', $term['term_id'], $taxonomy, get_current_user_id() ) );
+		wp_send_json_success(
+			array(
+				'termId' => (int) $term['term_id'],
+				'name'   => $name,
+				'isNew'  => true,
 			)
 		);
 	}

@@ -103,7 +103,7 @@
 
 	// ---- Picking: chips you can tap again to clear, and the file name. ----
 
-	document.querySelectorAll( '.rls-chips .rls-chip input[type="radio"]' ).forEach( function ( radio ) {
+	function tapToClear( radio ) {
 		var wasOn = false;
 		radio.addEventListener( 'pointerdown', function () {
 			wasOn = radio.checked;
@@ -113,6 +113,83 @@
 				radio.checked = false;
 			}
 			wasOn = false;
+		} );
+	}
+
+	document.querySelectorAll( '.rls-chips .rls-chip input[type="radio"]' ).forEach( tapToClear );
+
+	// ---- "+ New": add a choice to a group, then pick it. ----
+
+	document.querySelectorAll( '.rls-chips[data-tax]' ).forEach( function ( group ) {
+		var addBtn = group.querySelector( '.rls-chip-add' );
+		var panel = group.querySelector( '.rls-new' );
+		if ( ! addBtn || ! panel ) {
+			return;
+		}
+		var input = panel.querySelector( '.rls-new__input' );
+		var save = panel.querySelector( '.rls-new__save' );
+		var tax = group.getAttribute( 'data-tax' );
+		var multi = group.getAttribute( 'data-multi' ) === '1';
+
+		addBtn.addEventListener( 'click', function () {
+			var open = panel.hidden;
+			panel.hidden = ! open;
+			addBtn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			if ( open ) {
+				input.focus();
+			}
+		} );
+
+		function pick( termId, name ) {
+			var existing = group.querySelector( 'input[value="' + termId + '"]' );
+			if ( ! existing ) {
+				var label = document.createElement( 'label' );
+				label.className = 'rls-chip';
+				existing = document.createElement( 'input' );
+				existing.type = multi ? 'checkbox' : 'radio';
+				existing.name = 'terms[' + tax + ']' + ( multi ? '[]' : '' );
+				existing.value = String( termId );
+				var span = document.createElement( 'span' );
+				span.textContent = name;
+				label.appendChild( existing );
+				label.appendChild( span );
+				addBtn.parentNode.insertBefore( label, addBtn );
+				if ( ! multi ) {
+					tapToClear( existing );
+				}
+			}
+			existing.checked = true;
+		}
+
+		function submitNew() {
+			var name = ( input.value || '' ).trim();
+			if ( ! name ) {
+				fail( t.needName );
+				return;
+			}
+			show( errorEl, false );
+			save.disabled = true;
+			post( 'rosie_lounge_quick_term', { taxonomy: tax, name: name } )
+				.then( function ( res ) {
+					pick( res.termId, res.name );
+					input.value = '';
+					panel.hidden = true;
+					addBtn.setAttribute( 'aria-expanded', 'false' );
+				} )
+				.catch( function ( err ) {
+					fail( err.message );
+				} )
+				.then( function () {
+					save.disabled = false;
+				} );
+		}
+
+		save.addEventListener( 'click', submitNew );
+		input.addEventListener( 'keydown', function ( event ) {
+			if ( event.key === 'Enter' ) {
+				event.preventDefault();
+				submitNew();
+			}
 		} );
 	} );
 

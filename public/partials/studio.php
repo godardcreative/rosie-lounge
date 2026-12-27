@@ -76,10 +76,7 @@ $rosie_lounge_ver  = rawurlencode( ROSIE_LOUNGE_VERSION );
 		</fieldset>
 
 		<?php foreach ( $terms as $rosie_lounge_tax => $rosie_lounge_group ) : ?>
-			<?php if ( ! $rosie_lounge_group['terms'] ) : ?>
-				<?php continue; ?>
-			<?php endif; ?>
-			<fieldset class="rls-step rls-chips" data-tax="<?php echo esc_attr( $rosie_lounge_tax ); ?>">
+			<fieldset class="rls-step rls-chips" data-tax="<?php echo esc_attr( $rosie_lounge_tax ); ?>" data-multi="<?php echo $rosie_lounge_group['multi'] ? '1' : '0'; ?>">
 				<legend class="rls-label"><?php echo esc_html( $rosie_lounge_group['label'] ); ?> <span class="rls-optional"><?php echo $rosie_lounge_group['multi'] ? esc_html__( 'pick any', 'rosie-lounge' ) : esc_html__( 'optional', 'rosie-lounge' ); ?></span></legend>
 				<div class="rls-chips__row">
 					<?php foreach ( $rosie_lounge_group['terms'] as $rosie_lounge_term ) : ?>
@@ -92,7 +89,18 @@ $rosie_lounge_ver  = rawurlencode( ROSIE_LOUNGE_VERSION );
 							<span><?php echo esc_html( $rosie_lounge_term->name ); ?></span>
 						</label>
 					<?php endforeach; ?>
+					<?php if ( $rosie_lounge_group['can_add'] ) : ?>
+						<button type="button" class="rls-chip-add" aria-expanded="false"><?php esc_html_e( '+ New', 'rosie-lounge' ); ?></button>
+					<?php endif; ?>
 				</div>
+				<?php if ( $rosie_lounge_group['can_add'] ) : ?>
+					<div class="rls-new" hidden>
+						<input class="rls-input rls-new__input" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="60"
+							placeholder="<?php echo esc_attr( sprintf( /* translators: %s: group name, such as System. */ __( 'New %s', 'rosie-lounge' ), strtolower( $rosie_lounge_group['label'] ) ) ); ?>"
+							aria-label="<?php echo esc_attr( sprintf( /* translators: %s: group name, such as System. */ __( 'New %s', 'rosie-lounge' ), strtolower( $rosie_lounge_group['label'] ) ) ); ?>">
+						<button type="button" class="rls-new__save"><?php esc_html_e( 'Add', 'rosie-lounge' ); ?></button>
+					</div>
+				<?php endif; ?>
 			</fieldset>
 		<?php endforeach; ?>
 
